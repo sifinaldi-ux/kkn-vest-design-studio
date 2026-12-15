@@ -1402,7 +1402,110 @@
     };
   }
 
+  var COMPARE_STORAGE_KEY = 'kkn_vest_design_studio_compare_v1';
+  var compareList = [];
+
+  function loadCompareFromLocal() {
+    try {
+      var raw = localStorage.getItem(COMPARE_STORAGE_KEY);
+      if (!raw) return;
+      var parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) compareList = parsed;
+    } catch (e) {
+      compareList = [];
+    }
+  }
+
+  function saveCompareToLocal() {
+    try {
+      localStorage.setItem(COMPARE_STORAGE_KEY, JSON.stringify(compareList));
+    } catch (e) {
+      // Ignore quota exceeded
+    }
+  }
+
+  function getCompareList() {
+    return compareList;
+  }
+
+  function addToCompare(customLabel) {
+    var num = compareList.length + 1;
+    var baseTitle = (state.projectName || 'Desain Vest').trim();
+    var item = {
+      id: makeId('cmp'),
+      label: customLabel || ('Opsi ' + num + ' — ' + baseTitle),
+      savedAt: new Date().toISOString(),
+      snapshot: deepClone(state)
+    };
+    compareList.push(item);
+    saveCompareToLocal();
+    notify();
+    return item;
+  }
+
+  function removeFromCompare(id) {
+    compareList = compareList.filter(function (x) {
+      return x.id !== id;
+    });
+    saveCompareToLocal();
+    notify();
+  }
+
+  function renameCompareItem(id, newLabel) {
+    for (var i = 0; i < compareList.length; i++) {
+      if (compareList[i].id === id) {
+        compareList[i].label = newLabel || compareList[i].label;
+        saveCompareToLocal();
+        notify();
+        return;
+      }
+    }
+  }
+
+  function moveCompareItem(id, dir) {
+    var idx = -1;
+    for (var i = 0; i < compareList.length; i++) {
+      if (compareList[i].id === id) {
+        idx = i;
+        break;
+      }
+    }
+    if (idx === -1) return;
+    var item = compareList[idx];
+    if (dir === 'left' && idx > 0) {
+      compareList.splice(idx, 1);
+      compareList.splice(idx - 1, 0, item);
+    } else if (dir === 'right' && idx < compareList.length - 1) {
+      compareList.splice(idx, 1);
+      compareList.splice(idx + 1, 0, item);
+    } else {
+      return;
+    }
+    saveCompareToLocal();
+    notify();
+  }
+
+  function loadFromCompare(id) {
+    for (var i = 0; i < compareList.length; i++) {
+      if (compareList[i].id === id && compareList[i].snapshot) {
+        state = deepClone(compareList[i].snapshot);
+        selectedId = null;
+        pushHistory();
+        notify();
+        return true;
+      }
+    }
+    return false;
+  }
+
+  function clearCompareList() {
+    compareList = [];
+    saveCompareToLocal();
+    notify();
+  }
+
   init();
+  loadCompareFromLocal();
 
   NS.FONT_OPTIONS = FONT_OPTIONS;
   NS.FABRIC_OPTIONS = FABRIC_OPTIONS;
@@ -1431,6 +1534,13 @@
     applyColorPalette: applyColorPalette,
     applyPatternLayout: applyPatternLayout,
     clearAllObjects: clearAllObjects,
+    getCompareList: getCompareList,
+    addToCompare: addToCompare,
+    removeFromCompare: removeFromCompare,
+    renameCompareItem: renameCompareItem,
+    moveCompareItem: moveCompareItem,
+    loadFromCompare: loadFromCompare,
+    clearCompareList: clearCompareList,
     exportProjectJson: exportProjectJson,
     importProjectJson: importProjectJson,
     subscribe: subscribe,
