@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>KKN VEST DESIGN STUDIO — Editor Desain Vest Lapangan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Cinzel:wght@600;700&family=Cookie&family=Courgette&family=Merienda:wght@600;700&family=Oleo+Script:wght@400;700&family=Oswald:wght@500;600;700&family=Pacifico&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/studio.css"/>
+</head>
+<body>
+  <div class="studio-shell">
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button type="button" class="tb-btn mobile-drawer-toggle" id="btn-toggle-left-drawer" title="Buka / Tutup Panel Alat">☰ Alat</button>
+        <div class="brand-badge">
+          <div class="brand-dot">K</div>
+          <span>KKN VEST STUDIO</span>
+        </div>
+        <input type="text" id="inp-project-name" class="proj-input" value="Vest KKN Tanahbaya" aria-label="Nama Proyek"/>
+        <div class="divider-v"></div>
+        <button type="button" class="tb-btn" id="btn-undo" title="Undo (Ctrl+Z)">↶ Undo</button>
+        <button type="button" class="tb-btn" id="btn-redo" title="Redo (Ctrl+Y)">↷ Redo</button>
+      </div>
+
+      <div class="topbar-center">
+        <div class="view-switcher" role="group" aria-label="Mode Tampilan Vest">
+          <button type="button" class="view-btn active" data-view-mode="dual">Depan & Belakang</button>
+          <button type="button" class="view-btn" data-view-mode="front">Depan</button>
+          <button type="button" class="view-btn" data-view-mode="back">Belakang</button>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <button type="button" class="tb-btn" id="btn-tpl-blank" title="Mulai dari template kosong (base + 4 saku bersih)">Template Kosong</button>
+        <button type="button" class="tb-btn" id="btn-tpl-sample" title="Muat contoh desain vest KKN lengkap">Contoh Desain</button>
+        <button type="button" class="tb-btn" id="btn-tpl-clean" title="Reset total jadi vest polos tanpa elemen">Polos</button>
+        <div class="divider-v"></div>
+        <button type="button" class="tb-btn" id="btn-open-json" title="Buka file proyek .json">Buka</button>
+        <button type="button" class="tb-btn" id="btn-save-json" title="Simpan proyek untuk diedit ulang nanti">Simpan</button>
+        <button type="button" class="tb-btn primary" id="btn-open-export">⬇ Export</button>
+      </div>
+    </header>
+
+    <!-- MAIN 3-COLUMN WORKSPACE -->
+    <div class="workspace">
+      <!-- LEFT TOOLBAR RAIL -->
+      <nav class="left-rail" aria-label="Toolbar Editor">
+        <button type="button" class="rail-btn active" data-left-tab="vest">
+          <span class="ico">🦺</span>
+          <span>Vest & Bahan</span>
+        </button>
+        <button type="button" class="rail-btn" data-left-tab="palettes">
+          <span class="ico">🎨</span>
+          <span>Palet Warna</span>
+        </button>
+        <button type="button" class="rail-btn" data-left-tab="shapes">
+          <span class="ico">◧</span>
+          <span>Pola & Bentuk</span>
+        </button>
+        <button type="button" class="rail-btn" data-left-tab="components">
+          <span class="ico">🧩</span>
+          <span>Komponen</span>
+        </button>
+        <button type="button" class="rail-btn" data-left-tab="uploads">
+          <span class="ico">🖼️</span>
+          <span>Logo & Upload</span>
+        </button>
+        <button type="button" class="rail-btn" data-left-tab="text">
+          <span class="ico">Tt</span>
+          <span>Teks</span>
+        </button>
+      </nav>
+
+      <!-- LEFT CONTEXTUAL DRAWER -->
+      <aside class="left-drawer" id="left-drawer">
+        <div class="drawer-scroll" id="left-drawer-content"></div>
+      </aside>
+
+      <!-- CENTER INTERACTIVE CANVAS -->
+      <main class="canvas-area">
+        <div class="canvas-viewport">
+          <div id="canvas-stage"></div>
+        </div>
+
+        <footer class="bottom-bar">
+          <div class="bottom-left">
+            <span id="status-selection">Siap edit</span>
+          </div>
+          <div class="bottom-right">
+            <label class="toggle-row"><input type="checkbox" id="chk-grid"/> <span>Grid</span></label>
+            <label class="toggle-row"><input type="checkbox" id="chk-snap" checked/> <span>Snap Guide</span></label>
+            <div class="divider-v"></div>
+            <button type="button" class="mini-btn" id="btn-zoom-out">−</button>
+            <span class="zoom-pill" id="lbl-zoom">100%</span>
+            <button type="button" class="mini-btn" id="btn-zoom-in">+</button>
+            <button type="button" class="mini-btn" id="btn-zoom-fit">Fit</button>
+          </div>
+        </footer>
+      </main>
+
+      <!-- RIGHT PROPERTIES & LAYERS INSPECTOR -->
+      <aside class="right-panel">
+        <div class="right-tabs">
+          <button type="button" class="right-tab-btn active" data-right-tab="props">Properti Elemen</button>
+          <button type="button" class="right-tab-btn" data-right-tab="layers">Daftar Layer</button>
+        </div>
+        <div class="right-scroll" id="right-panel-body"></div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- HIDDEN FILE INPUTS -->
+  <input type="file" id="inp-upload-image" accept=".png,.jpg,.jpeg,.svg,image/png,image/jpeg,image/svg+xml" hidden/>
+  <input type="file" id="inp-open-json" accept=".json,application/json" hidden/>
+
+  <!-- EXPORT MODAL -->
+  <div class="modal-backdrop" id="export-modal" role="dialog" aria-modal="true" aria-labelledby="exp-modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="exp-modal-title">Export Desain Vest KKN</h3>
+        <button type="button" class="mini-btn" id="btn-close-export">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="ctrl-row">
+          <label class="ctrl-label">Sisi yang Diexport</label>
+          <select id="exp-view" class="select-input">
+            <option value="dual">Depan & Belakang (Side-by-Side)</option>
+            <option value="front">Hanya Tampak Depan</option>
+            <option value="back">Hanya Tampak Belakang</option>
+          </select>
+        </div>
+        <div class="ctrl-row">
+          <label class="ctrl-label">Latar Belakang (Background)</label>
+          <select id="exp-bg" class="select-input">
+            <option value="white">Putih Bersih (#FFFFFF)</option>
+            <option value="transparent">Transparan (Tanpa Background)</option>
+          </select>
+        </div>
+        <div class="ctrl-row">
+          <label class="ctrl-label">Resolusi Ekspor PNG</label>
+          <select id="exp-scale" class="select-input">
+            <option value="2">Tinggi (2× — 2240px Dual / 1120px Single)</option>
+            <option value="3">Ultra HD Cetak Konveksi (3× — 3360px Dual / 1680px Single)</option>
+          </select>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn-primary-full" id="btn-do-export-png">⬇ Download PNG Resolusi Tinggi</button>
+          <button type="button" class="btn-outline-full" id="btn-do-export-svg">📐 Download SVG Vektor (Bisa Diedit Ulang)</button>
+          <button type="button" class="btn-outline-full" id="btn-do-export-json">💾 Simpan Proyek (.kknvest.json)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast-box"></div>
+
+  <!-- CLASSIC SCRIPTS (CORS-SAFE FOR BOTH file:// AND http://) -->
+  <script defer src="js/logoPresets.js"></script>
+  <script defer src="js/palettes.js"></script>
+  <script defer src="js/store.js"></script>
+  <script defer src="js/vestBase.js"></script>
+  <script defer src="js/components.js"></script>
+  <script defer src="js/canvasEngine.js"></script>
+  <script defer src="js/exporter.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
