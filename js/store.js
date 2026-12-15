@@ -64,6 +64,7 @@
         collarInnerColor: '#D4D0C8',
         bindingColor: '#27272A',
         zipperColor: '#18181B',
+        zipperTeethColor: '#D4D4D8',
         zipperPullColor: '#52525B',
         fabric: 'drill',
         collarStyle: 'v_neck',
@@ -88,6 +89,7 @@
     { id: 'darmawidya_maroon', label: 'Mockup 1: Darmawidya Maroon', desc: 'List cream keliling zipper + 4 saku klasik' },
     { id: 'darmawidya_cream', label: 'Mockup 2: Full Cream Minimalis', desc: 'Monokrom cream sand bersih + pita aksen' },
     { id: 'candi_tactical', label: 'Mockup 3: Hitam-Cream Tactical', desc: 'Siluet lurus, reflektif silver, zip dada + 2 cargo' },
+    { id: 'cargo_twotone_cream', label: 'Mockup 4: Cream-Maroon Cargo Two-Tone', desc: 'Kerah stand-up, pundak maroon, zip dada, 2 cargo + 4 gesper' },
     { id: 'blank', label: 'Template Kosong (4 Saku Netral)', desc: 'Base polos dengan 4 saku siap edit' },
     { id: 'empty_clean', label: 'Vest Polos Tanpa Elemen', desc: 'Mulai benar-benar dari 0 elemen' }
   ];
@@ -998,6 +1000,7 @@
         collarInnerColor: '#B5AC99',
         bindingColor: '#EAE2D0',
         zipperColor: '#18181B',
+        zipperTeethColor: '#D4D4D8',
         zipperPullColor: '#52525B',
         fabric: 'drill',
         collarStyle: 'v_neck',
@@ -1186,6 +1189,104 @@
     };
   }
 
+  function createCargoTwoToneTemplate() {
+    var kknLogo = findPresetUri('tema2_icon');
+    var cream = '#E8DEC8';
+    var maroon = '#6B1D2A';
+    var dark = '#3D1018';
+    return {
+      projectName: 'Mockup 4: Cream-Maroon Cargo Two-Tone',
+      viewMode: 'dual',
+      vest: defaultVestConfig({
+        baseColor: cream,
+        yokeEnabled: false,
+        backYokeEnabled: false,
+        collarOuterColor: cream,
+        collarInnerColor: '#D9CEB6',
+        bindingColor: maroon,
+        zipperColor: '#DCD2BC',
+        zipperTeethColor: '#B5AA94',
+        zipperPullColor: maroon,
+        fabric: 'drill',
+        collarStyle: 'stand_up_full',
+        closureType: 'zipper',
+        silhouette: 'straight',
+        centerBinding: false,
+        showCollar: true,
+        showClosure: true,
+        showBinding: false
+      }),
+      objects: [
+        { id: makeId('shp'), name: 'Panel Pundak Kanan', type: 'shape', side: 'front', x: 52, y: 36, w: 158, h: 122, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: true, props: { variant: 'shoulder_cap', fillColor: maroon, strokeColor: dark, strokeWidth: 0, borderRadius: 0, flipX: false, flipY: false } },
+        { id: makeId('shp'), name: 'Panel Pundak Kiri', type: 'shape', side: 'front', x: 350, y: 36, w: 158, h: 122, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: true, props: { variant: 'shoulder_cap', fillColor: maroon, strokeColor: dark, strokeWidth: 0, borderRadius: 0, flipX: true, flipY: false } },
+        { id: makeId('shp'), name: 'Yoke Punggung Maroon', type: 'shape', side: 'back', x: 50, y: 36, w: 460, h: 164, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: true, props: { variant: 'rect', fillColor: maroon, strokeColor: dark, strokeWidth: 0, borderRadius: 0 } },
+        { id: makeId('pat'), name: 'Storm Flap Punggung', type: 'patch', side: 'back', x: 86, y: 198, w: 388, h: 30, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: true, props: { variant: 'back_vent_flap', fillColor: cream, strokeColor: '#A89B82', textColor: maroon, label: '' } },
+        { id: makeId('pkt'), name: 'Saku Zip Dada Kanan', type: 'pocket', side: 'front', x: 118, y: 224, w: 122, h: 32, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: true, props: { variant: 'zip_horiz', fillColor: cream, flapColor: '#DFD4BC', strokeColor: '#8F836C', accentColor: '#8F836C', stitching: true } },
+        { id: makeId('pkt'), name: 'Saku Zip Dada Kiri', type: 'pocket', side: 'front', x: 320, y: 224, w: 122, h: 32, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: true, props: { variant: 'zip_horiz', fillColor: cream, flapColor: '#DFD4BC', strokeColor: '#8F836C', accentColor: '#8F836C', stitching: true } },
+        { id: makeId('str'), name: 'List Maroon Kanan', type: 'stripe', side: 'front', x: 66, y: 356, w: 176, h: 18, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: true, props: { variant: 'band', color: maroon, secondaryColor: cream, strokeColor: dark } },
+        { id: makeId('str'), name: 'List Maroon Kiri', type: 'stripe', side: 'front', x: 318, y: 356, w: 176, h: 18, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: true, props: { variant: 'band', color: maroon, secondaryColor: cream, strokeColor: dark } },
+        { id: makeId('pkt'), name: 'Cargo Two-Tone Kanan', type: 'pocket', side: 'front', x: 112, y: 404, w: 134, h: 154, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: true, props: { variant: 'cargo_twotone_snap', fillColor: cream, flapColor: maroon, strokeColor: dark, accentColor: '#71717A', stitching: true } },
+        { id: makeId('pkt'), name: 'Cargo Two-Tone Kiri', type: 'pocket', side: 'front', x: 314, y: 404, w: 134, h: 154, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: true, props: { variant: 'cargo_twotone_snap', fillColor: cream, flapColor: maroon, strokeColor: dark, accentColor: '#71717A', stitching: true } },
+        { id: makeId('pat'), name: 'Gesper Kanan Atas', type: 'patch', side: 'front', x: 62, y: 454, w: 34, h: 18, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: false, props: { variant: 'side_buckle', fillColor: maroon, strokeColor: '#18181B', textColor: '#FFF', label: '' } },
+        { id: makeId('pat'), name: 'Gesper Kanan Bawah', type: 'patch', side: 'front', x: 62, y: 506, w: 34, h: 18, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: false, props: { variant: 'side_buckle', fillColor: maroon, strokeColor: '#18181B', textColor: '#FFF', label: '' } },
+        { id: makeId('pat'), name: 'Gesper Kiri Atas', type: 'patch', side: 'front', x: 464, y: 454, w: 34, h: 18, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: false, props: { variant: 'side_buckle', fillColor: maroon, strokeColor: '#18181B', textColor: '#FFF', label: '' } },
+        { id: makeId('pat'), name: 'Gesper Kiri Bawah', type: 'patch', side: 'front', x: 464, y: 506, w: 34, h: 18, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: false, props: { variant: 'side_buckle', fillColor: maroon, strokeColor: '#18181B', textColor: '#FFF', label: '' } },
+        { id: makeId('img'), name: 'Logo Dada Kiri', type: 'image', side: 'front', x: 356, y: 120, w: 56, h: 56, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: false, props: { category: 'logo_kkn', src: kknLogo, fit: 'contain' } },
+        { id: makeId('pat'), name: 'D-Ring Dada', type: 'patch', side: 'front', x: 372, y: 178, w: 24, h: 28, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: false, props: { variant: 'd_ring', fillColor: '#18181B', strokeColor: '#18181B', textColor: '#FFF', label: '' } },
+        { id: makeId('txt'), name: 'Judul KKN Punggung', type: 'text', side: 'back', x: 110, y: 118, w: 340, h: 48, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: false, props: { text: 'KKN UMP', fontFamily: 'Oswald', fontSize: 40, fontWeight: '700', fontStyle: 'normal', color: cream, align: 'center', letterSpacing: 3 } },
+        { id: makeId('txt'), name: 'Desa Tanahbaya Punggung', type: 'text', side: 'back', x: 110, y: 244, w: 340, h: 38, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: false, props: { text: 'DESA TANAHBAYA', fontFamily: 'Plus Jakarta Sans', fontSize: 22, fontWeight: '800', fontStyle: 'normal', color: maroon, align: 'center', letterSpacing: 2 } }
+      ]
+    };
+  }
+
+  function addEditableTypoLayout(layoutId, side) {
+    var targetSide = side || (state.viewMode === 'front' ? 'front' : 'back');
+    var bgLight = isLightHex(state.vest.baseColor);
+    var col = bgLight ? '#18181B' : '#F8F5EE';
+    var items = [];
+
+    if (layoutId === 'layout_groovy') {
+      items = [
+        { name: 'Label Atas (Edit)', type: 'text', side: targetSide, x: 250, y: 154, w: 150, h: 24, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: false, props: { text: 'KKN DESA', fontFamily: 'Plus Jakarta Sans', fontSize: 12, fontWeight: '800', fontStyle: 'normal', color: col, align: 'right', letterSpacing: 2 } },
+        { name: 'Teks Utama Groovy (Edit)', type: 'text', side: targetSide, x: 96, y: 174, w: 368, h: 68, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: false, props: { text: 'Nama Desa', fontFamily: 'Shrikhand', fontSize: 50, fontWeight: '400', fontStyle: 'normal', color: col, align: 'center', letterSpacing: 0.5 } },
+        { name: 'Tahun (Edit)', type: 'text', side: targetSide, x: 114, y: 234, w: 90, h: 26, rotation: 0, opacity: 0.9, locked: false, visible: true, clipToVest: false, props: { text: '2026', fontFamily: 'Georgia', fontSize: 16, fontWeight: '700', fontStyle: 'italic', color: col, align: 'left', letterSpacing: 1 } },
+        { name: 'Subjudul Kampus (Edit)', type: 'text', side: targetSide, x: 100, y: 262, w: 360, h: 26, rotation: 0, opacity: 0.9, locked: false, visible: true, clipToVest: false, props: { text: 'NAMA UNIVERSITAS KAMU', fontFamily: 'Plus Jakarta Sans', fontSize: 12, fontWeight: '700', fontStyle: 'normal', color: col, align: 'center', letterSpacing: 2.2 } }
+      ];
+    } else if (layoutId === 'layout_editorial') {
+      items = [
+        { name: 'Baris 1 Editorial (Edit)', type: 'text', side: targetSide, x: 110, y: 150, w: 180, h: 46, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: false, props: { text: 'Desa', fontFamily: 'Cormorant Garamond', fontSize: 42, fontWeight: '700', fontStyle: 'italic', color: col, align: 'left', letterSpacing: 1 } },
+        { name: 'Garis Ornamen Lengkung', type: 'stripe', side: targetSide, x: 250, y: 174, w: 170, h: 6, rotation: 0, opacity: 0.85, locked: false, visible: true, clipToVest: false, props: { variant: 'band', color: col, secondaryColor: col, strokeColor: col, curve: 18 } },
+        { name: 'Baris 2 Utama (Edit)', type: 'text', side: targetSide, x: 96, y: 196, w: 368, h: 58, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: false, props: { text: 'Nama Desa', fontFamily: 'Cinzel', fontSize: 44, fontWeight: '700', fontStyle: 'normal', color: col, align: 'center', letterSpacing: 2 } },
+        { name: 'Subjudul Lokasi (Edit)', type: 'text', side: targetSide, x: 100, y: 260, w: 360, h: 26, rotation: 0, opacity: 0.9, locked: false, visible: true, clipToVest: false, props: { text: 'KKN • KECAMATAN • 2026', fontFamily: 'Plus Jakarta Sans', fontSize: 12, fontWeight: '700', fontStyle: 'normal', color: col, align: 'center', letterSpacing: 2.5 } }
+      ];
+    } else if (layoutId === 'layout_episode') {
+      items = [
+        { name: 'Episode (Edit)', type: 'text', side: targetSide, x: 140, y: 148, w: 280, h: 36, rotation: -5, opacity: 1, locked: false, visible: true, clipToVest: false, props: { text: 'Episode', fontFamily: 'Cormorant Garamond', fontSize: 30, fontWeight: '700', fontStyle: 'italic', color: col, align: 'center', letterSpacing: 1 } },
+        { name: 'Nama Desa Swash (Edit)', type: 'text', side: targetSide, x: 90, y: 180, w: 380, h: 64, rotation: -5, opacity: 1, locked: false, visible: true, clipToVest: false, props: { text: 'Nama Desa', fontFamily: 'Berkshire Swash', fontSize: 50, fontWeight: '400', fontStyle: 'normal', color: col, align: 'center', letterSpacing: 0 } },
+        { name: 'Periode KKN (Edit)', type: 'text', side: targetSide, x: 120, y: 250, w: 320, h: 24, rotation: -5, opacity: 0.9, locked: false, visible: true, clipToVest: false, props: { text: 'KKN PERIODE 2026', fontFamily: 'Plus Jakarta Sans', fontSize: 12, fontWeight: '700', fontStyle: 'normal', color: col, align: 'center', letterSpacing: 2 } }
+      ];
+    } else {
+      // layout_artnouveau
+      items = [
+        { name: 'Baris Atas (Edit)', type: 'text', side: targetSide, x: 120, y: 146, w: 320, h: 42, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: false, props: { text: 'DESA', fontFamily: 'Cinzel Decorative', fontSize: 32, fontWeight: '700', fontStyle: 'normal', color: col, align: 'center', letterSpacing: 8 } },
+        { name: 'Baris Utama (Edit)', type: 'text', side: targetSide, x: 86, y: 188, w: 388, h: 54, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: false, props: { text: 'NAMA DESA', fontFamily: 'Cinzel Decorative', fontSize: 40, fontWeight: '700', fontStyle: 'normal', color: col, align: 'center', letterSpacing: 3 } },
+        { name: 'Garis Bawah Lengkung', type: 'stripe', side: targetSide, x: 130, y: 248, w: 300, h: 4, rotation: 0, opacity: 0.85, locked: false, visible: true, clipToVest: false, props: { variant: 'band', color: col, secondaryColor: col, strokeColor: col, curve: -12 } },
+        { name: 'Subjudul Bawah (Edit)', type: 'text', side: targetSide, x: 110, y: 262, w: 340, h: 24, rotation: 0, opacity: 0.9, locked: false, visible: true, clipToVest: false, props: { text: 'KKN • PERIODE 2026', fontFamily: 'Plus Jakarta Sans', fontSize: 12, fontWeight: '700', fontStyle: 'normal', color: col, align: 'center', letterSpacing: 3 } }
+      ];
+    }
+
+    var lastId = null;
+    for (var i = 0; i < items.length; i++) {
+      var obj = items[i];
+      obj.id = makeId(obj.type === 'stripe' ? 'str' : 'txt');
+      state.objects.push(obj);
+      lastId = obj.id;
+    }
+    selectedId = lastId;
+    pushHistory();
+    notify();
+  }
+
   function loadTemplate(kind) {
     if (kind === 'blank') {
       state = createBlankTemplate();
@@ -1199,6 +1300,8 @@
       state = createDarmawidyaTemplate(true);
     } else if (kind === 'candi_tactical') {
       state = createCandiTacticalTemplate();
+    } else if (kind === 'cargo_twotone_cream') {
+      state = createCargoTwoToneTemplate();
     } else {
       state = createSampleTemplate();
     }
@@ -1531,6 +1634,7 @@
     undo: undo,
     redo: redo,
     loadTemplate: loadTemplate,
+    addEditableTypoLayout: addEditableTypoLayout,
     applyColorPalette: applyColorPalette,
     applyPatternLayout: applyPatternLayout,
     clearAllObjects: clearAllObjects,

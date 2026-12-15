@@ -131,7 +131,8 @@
         renderColorControl('Warna Kerah Luar', 'collarOuterColor', vest.collarOuterColor, false) +
         renderColorControl('Warna Lapisan Dalam', 'collarInnerColor', vest.collarInnerColor, false) +
         renderColorControl('Warna List Tepi & Lengan', 'bindingColor', vest.bindingColor, false) +
-        renderColorControl('Warna Resleting / Tengah', 'zipperColor', vest.zipperColor, false) +
+        renderColorControl('Warna Pita Resleting', 'zipperColor', vest.zipperColor, false) +
+        renderColorControl('Warna Gigi Resleting', 'zipperTeethColor', vest.zipperTeethColor || '#D4D4D8', false) +
         renderColorControl('Warna Tarikan / Kancing', 'zipperPullColor', vest.zipperPullColor, false) +
         '<div class="info-banner" style="margin-top:8px;">Klik elemen apa saja di kanvas untuk langsung ganti warna, lengkungan (curve), rotasi, atau hapus.</div>' +
         '</div>' +
@@ -358,6 +359,16 @@
       }).join('');
 
       drawer.innerHTML =
+        '<div class="panel-section">' +
+        '<h3 class="panel-title">Layout Tipografi Kosongan (Custom Bebas!)</h3>' +
+        '<div class="info-banner" style="margin-bottom:8px;">Klik salah satu layout di bawah untuk menempelkan susunan teks terpisah yang <strong>bebas kamu ganti kata, font, warna, ukuran, & curve-nya</strong>.</div>' +
+        '<div class="tpl-list">' +
+        '<button type="button" class="tpl-card" data-typo-layout="layout_groovy"><strong>Layout 1: Gaya Groovy Retro (Kosongan)</strong><span>KKN DESA + Nama Desa + 2026 + Kampus (4 elemen editable)</span></button>' +
+        '<button type="button" class="tpl-card" data-typo-layout="layout_editorial"><strong>Layout 2: Gaya Editorial + Garis (Kosongan)</strong><span>Desa + Garis Lengkung + Nama Desa + Lokasi (editable)</span></button>' +
+        '<button type="button" class="tpl-card" data-typo-layout="layout_episode"><strong>Layout 3: Gaya Episode Swash Miring (Kosongan)</strong><span>Episode + Nama Desa miring -5° + Periode (editable)</span></button>' +
+        '<button type="button" class="tpl-card" data-typo-layout="layout_artnouveau"><strong>Layout 4: Gaya Art Nouveau Megah (Kosongan)</strong><span>DESA + NAMA DESA + Garis Lengkung + Subjudul (editable)</span></button>' +
+        '</div>' +
+        '</div>' +
         '<div class="panel-section">' +
         '<h3 class="panel-title">Karya Tipografi "Desa Tanahbaya" (Siap Tempel)</h3>' +
         '<div class="preset-logo-grid">' + typoCards + '</div>' +
@@ -1108,6 +1119,14 @@
           Store.applyColorPalette(foundPal, swapPaletteColors);
           showToast('Palet "' + foundPal.name + '" (60/30/10) diterapkan!');
         }
+        return;
+      }
+
+      // Add Editable Blank Typography Layout (Custom Bebas)
+      var typoLayBtn = e.target.closest('[data-typo-layout]');
+      if (typoLayBtn) {
+        Store.addEditableTypoLayout(typoLayBtn.getAttribute('data-typo-layout'));
+        showToast('Layout tipografi kosongan ditambahkan! Klik tiap teks untuk custom sesukamu.');
         return;
       }
 

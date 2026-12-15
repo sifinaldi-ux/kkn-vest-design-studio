@@ -134,43 +134,43 @@
 
     if (side === 'back') {
       if (style === 'stand_up_full' || style === 'high_neck') {
-        var hh = style === 'high_neck' ? 34 : 28;
+        var hh = style === 'high_neck' ? 32 : 26;
         return (
           '<g class="vest-collar-back">' +
-          '<path d="M204,48 Q280,36 356,48 L350,' + (48 - hh) + ' Q280,' + (38 - hh) + ' 210,' + (48 - hh) + ' Z" fill="' + outer + '" stroke="' + outerDark + '" stroke-width="1.4"/>' +
-          '<path d="M210,' + (48 - hh) + ' Q280,' + (38 - hh) + ' 350,' + (48 - hh) + '" fill="none" stroke="' + bind + '" stroke-width="4" stroke-linecap="round"/>' +
-          '<path d="M208,43 Q280,32 352,43" fill="none" stroke="' + outerDark + '" stroke-width="0.9" stroke-dasharray="3,2.5" opacity="0.6"/>' +
+          '<path d="M204,46 Q280,64 356,46 L348,' + (44 - hh) + ' Q280,' + (34 - hh) + ' 212,' + (44 - hh) + ' Z" fill="' + outer + '" stroke="' + outerDark + '" stroke-width="1.4"/>' +
+          '<path d="M212,' + (44 - hh) + ' Q280,' + (34 - hh) + ' 348,' + (44 - hh) + '" fill="none" stroke="' + bind + '" stroke-width="4" stroke-linecap="round"/>' +
+          '<path d="M208,48 Q280,62 352,48" fill="none" stroke="' + outerDark + '" stroke-width="0.9" stroke-dasharray="3,2.5" opacity="0.6"/>' +
           '</g>'
         );
       }
       if (style === 'folded_full') {
         return (
           '<g class="vest-collar-back">' +
-          '<path d="M200,50 Q280,36 360,50 L350,22 Q280,14 210,22 Z" fill="' + outer + '" stroke="' + outerDark + '" stroke-width="1.4"/>' +
-          '<path d="M204,46 Q280,56 356,46" fill="none" stroke="' + outerDark + '" stroke-width="1.1"/>' +
+          '<path d="M200,48 Q280,68 360,48 L350,22 Q280,14 210,22 Z" fill="' + outer + '" stroke="' + outerDark + '" stroke-width="1.4"/>' +
+          '<path d="M206,49 Q280,64 354,49" fill="none" stroke="' + outerDark + '" stroke-width="1.1" stroke-dasharray="3,2.5" opacity="0.6"/>' +
           '</g>'
         );
       }
       if (style === 'stand_up' || style === 'shanghai') {
-        var h = style === 'stand_up' ? 24 : 20;
+        var h = style === 'stand_up' ? 24 : 18;
         return (
           '<g class="vest-collar-back">' +
-          '<path d="M204,46 Q280,32 356,46 L354,' + (46 - h) + ' Q280,' + (34 - h) + ' 206,' + (46 - h) + ' Z" fill="' + outer + '" stroke="' + outerDark + '" stroke-width="1.4"/>' +
-          '<path d="M208,42 Q280,29 352,42" fill="none" stroke="' + shadeColor(outer, 22) + '" stroke-width="0.9" stroke-dasharray="3,2.5" opacity="0.6"/>' +
+          '<path d="M204,46 Q280,64 356,46 L350,' + (44 - h) + ' Q280,' + (36 - h) + ' 210,' + (44 - h) + ' Z" fill="' + outer + '" stroke="' + outerDark + '" stroke-width="1.4"/>' +
+          '<path d="M208,48 Q280,61 352,48" fill="none" stroke="' + shadeColor(outer, 22) + '" stroke-width="0.9" stroke-dasharray="3,2.5" opacity="0.6"/>' +
           '</g>'
         );
       }
       if (style === 'folded') {
         return (
           '<g class="vest-collar-back">' +
-          '<path d="M202,48 Q280,34 358,48 L352,24 Q280,14 208,24 Z" fill="' + outer + '" stroke="' + outerDark + '" stroke-width="1.4"/>' +
-          '<path d="M206,45 Q280,56 354,45" fill="none" stroke="' + outerDark + '" stroke-width="1.2"/>' +
+          '<path d="M202,48 Q280,66 358,48 L350,22 Q280,14 210,22 Z" fill="' + outer + '" stroke="' + outerDark + '" stroke-width="1.4"/>' +
+          '<path d="M206,49 Q280,63 354,49" fill="none" stroke="' + outerDark + '" stroke-width="1.1"/>' +
           '</g>'
         );
       }
       return (
         '<g class="vest-collar-back">' +
-        '<path d="M204,46 Q280,62 356,46 L352,38 Q280,52 208,38 Z" fill="' + outer + '" stroke="' + outerDark + '" stroke-width="1.2"/>' +
+        '<path d="M204,46 Q280,64 356,46 L352,38 Q280,54 208,38 Z" fill="' + outer + '" stroke="' + outerDark + '" stroke-width="1.2"/>' +
         '</g>'
       );
     }
@@ -262,7 +262,9 @@
     var topY = Math.max(76, neckDrop - 4);
     var botY = 594;
     var zipCol = vest.zipperColor || '#18181B';
+    var teethCol = vest.zipperTeethColor || '#D4D4D8';
     var pullCol = vest.zipperPullColor || '#71717A';
+    var zipBorder = shadeColor(zipCol, -28);
 
     if (vest.closureType === 'placket') {
       var snapBtns = '';
@@ -283,11 +285,11 @@
     // Realistic Zipper
     var teeth = '';
     for (var y = topY + 10; y < botY - 8; y += 6) {
-      teeth += '<line x1="276" y1="' + y + '" x2="284" y2="' + (y + 2) + '" stroke="#D4D4D8" stroke-width="1.2" opacity="0.85"/>';
+      teeth += '<line x1="276" y1="' + y + '" x2="284" y2="' + (y + 2) + '" stroke="' + teethCol + '" stroke-width="1.35" opacity="0.92"/>';
     }
     return (
       '<g class="vest-zipper">' +
-      '<rect x="273" y="' + topY + '" width="14" height="' + (botY - topY) + '" rx="2" fill="' + zipCol + '" stroke="#09090B" stroke-width="0.9"/>' +
+      '<rect x="273" y="' + topY + '" width="14" height="' + (botY - topY) + '" rx="2" fill="' + zipCol + '" stroke="' + zipBorder + '" stroke-width="0.9"/>' +
       teeth +
       // Slider head + puller
       '<rect x="273.5" y="' + (topY + 14) + '" width="13" height="16" rx="2.5" fill="' + pullCol + '" stroke="#18181B" stroke-width="1"/>' +
