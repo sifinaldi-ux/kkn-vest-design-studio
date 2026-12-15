@@ -1260,7 +1260,7 @@
         { id: makeId('pkt'), name: 'Saku Cargo Bawah Kiri', type: 'pocket', side: 'front', x: 316, y: 404, w: 134, h: 156, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: true, props: { variant: 'cargo_twotone_snap', fillColor: c60, flapColor: c10, strokeColor: trim, accentColor: c30, stitching: true } },
         { id: makeId('pat'), name: 'Nametag Dada', type: 'patch', side: 'front', x: 332, y: 166, w: 96, h: 24, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: false, props: { variant: 'velcro_rect', fillColor: '#FFFFFF', strokeColor: trim, textColor: trim, label: 'NAMA' } },
         { id: makeId('img'), name: 'Logo KKN Dada', type: 'image', side: 'front', x: 350, y: 98, w: 60, h: 60, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: false, props: { category: 'logo_kkn', src: kknLogo, fit: 'contain' } },
-        { id: makeId('txt'), name: 'Episode Kalinusu', type: 'text', side: 'back', x: 100, y: 94, w: 360, h: 62, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: false, props: { text: 'Desa Kalinusu', fontFamily: 'Berkshire Swash', fontSize: 42, fontWeight: '400', fontStyle: 'normal', color: txtOn30, align: 'center', letterSpacing: 0.5 } },
+        { id: makeId('txt'), name: 'Episode Tanahbaya', type: 'text', side: 'back', x: 100, y: 94, w: 360, h: 62, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: false, props: { text: 'Desa Tanahbaya', fontFamily: 'Berkshire Swash', fontSize: 42, fontWeight: '400', fontStyle: 'normal', color: txtOn30, align: 'center', letterSpacing: 0.5 } },
         { id: makeId('txt'), name: 'Subjudul KKN', type: 'text', side: 'back', x: 110, y: 222, w: 340, h: 30, rotation: 0, opacity: 0.9, locked: false, visible: true, clipToVest: false, props: { text: 'KKN UMP • PERIODE 2026', fontFamily: 'Plus Jakarta Sans', fontSize: 13, fontWeight: '700', fontStyle: 'normal', color: txtOn60, align: 'center', letterSpacing: 2 } }
       ];
     } else if (patternId === 'pola_yoke_lengkung') {
@@ -1277,7 +1277,7 @@
         { id: makeId('pkt'), name: 'Saku Miring Kiri', type: 'pocket', side: 'front', x: 412, y: 430, w: 34, h: 124, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: true, props: { variant: 'slanted_welt_trim', fillColor: c60, flapColor: c30, strokeColor: trim, accentColor: c10, stitching: true } },
         { id: makeId('img'), name: 'Logo KKN Dada', type: 'image', side: 'front', x: 356, y: 126, w: 62, h: 62, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: false, props: { category: 'logo_kkn', src: kknLogo, fit: 'contain' } },
         { id: makeId('txt'), name: 'Label Episode', type: 'text', side: 'back', x: 140, y: 86, w: 280, h: 32, rotation: -6, opacity: 1, locked: false, visible: true, clipToVest: false, props: { text: 'Episode', fontFamily: 'Cormorant Garamond', fontSize: 28, fontWeight: '700', fontStyle: 'italic', color: txtOn30, align: 'center', letterSpacing: 1 } },
-        { id: makeId('txt'), name: 'Kalinusu Swash', type: 'text', side: 'back', x: 90, y: 116, w: 380, h: 58, rotation: -6, opacity: 1, locked: false, visible: true, clipToVest: false, props: { text: 'Kalinusu', fontFamily: 'Berkshire Swash', fontSize: 48, fontWeight: '400', fontStyle: 'normal', color: txtOn30, align: 'center', letterSpacing: 0 } },
+        { id: makeId('txt'), name: 'Tanahbaya Swash', type: 'text', side: 'back', x: 90, y: 116, w: 380, h: 58, rotation: -6, opacity: 1, locked: false, visible: true, clipToVest: false, props: { text: 'Tanahbaya', fontFamily: 'Berkshire Swash', fontSize: 48, fontWeight: '400', fontStyle: 'normal', color: txtOn30, align: 'center', letterSpacing: 0 } },
         { id: makeId('txt'), name: 'Periode KKN', type: 'text', side: 'back', x: 120, y: 178, w: 320, h: 24, rotation: -6, opacity: 0.9, locked: false, visible: true, clipToVest: false, props: { text: 'KKN UMP PERIODE 2026', fontFamily: 'Plus Jakarta Sans', fontSize: 11, fontWeight: '700', fontStyle: 'normal', color: txtOn30, align: 'center', letterSpacing: 1.5 } }
       ];
     } else if (patternId === 'pola_cargo_twotone') {
@@ -1304,7 +1304,7 @@
         { id: makeId('img'), name: 'Logo Dada Kiri', type: 'image', side: 'front', x: 356, y: 122, w: 54, h: 54, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: false, props: { category: 'logo_kkn', src: kknLogo, fit: 'contain' } },
         { id: makeId('pat'), name: 'D-Ring Dada', type: 'patch', side: 'front', x: 371, y: 178, w: 24, h: 28, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: false, props: { variant: 'd_ring', fillColor: '#18181B', strokeColor: '#27272A', textColor: '#FFF', label: '' } },
         { id: makeId('txt'), name: 'Judul KKN Punggung', type: 'text', side: 'back', x: 110, y: 118, w: 340, h: 48, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: false, props: { text: 'KKN UMP', fontFamily: 'Oswald', fontSize: 38, fontWeight: '700', fontStyle: 'normal', color: txtOn30, align: 'center', letterSpacing: 3 } },
-        { id: makeId('txt'), name: 'Nama Desa Kalinusu', type: 'text', side: 'back', x: 110, y: 242, w: 340, h: 38, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: false, props: { text: 'DESA KALINUSU', fontFamily: 'Plus Jakarta Sans', fontSize: 22, fontWeight: '800', fontStyle: 'normal', color: txtOn60, align: 'center', letterSpacing: 2 } }
+        { id: makeId('txt'), name: 'Nama Desa Tanahbaya', type: 'text', side: 'back', x: 110, y: 242, w: 340, h: 38, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: false, props: { text: 'DESA TANAHBAYA', fontFamily: 'Plus Jakarta Sans', fontSize: 22, fontWeight: '800', fontStyle: 'normal', color: txtOn60, align: 'center', letterSpacing: 2 } }
       ];
     } else if (patternId === 'pola_diagonal_sporty') {
       vestOverrides.collarStyle = 'high_neck';
@@ -1319,7 +1319,7 @@
         { id: makeId('pkt'), name: 'Saku Zip Vertikal Kiri', type: 'pocket', side: 'front', x: 332, y: 218, w: 110, h: 120, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: true, props: { variant: 'zip_vert', fillColor: c30, flapColor: c10, strokeColor: trim, accentColor: c10, stitching: true } },
         { id: makeId('pkt'), name: 'Saku Cargo Sporty Kanan', type: 'pocket', side: 'front', x: 112, y: 416, w: 132, h: 148, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: true, props: { variant: 'ref_slit_tab', fillColor: c30, flapColor: c10, strokeColor: trim, accentColor: c10, stitching: true } },
         { id: makeId('pkt'), name: 'Saku Cargo Sporty Kiri', type: 'pocket', side: 'front', x: 316, y: 416, w: 132, h: 148, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: true, props: { variant: 'ref_slit_tab', fillColor: c30, flapColor: c10, strokeColor: trim, accentColor: c10, stitching: true } },
-        { id: makeId('txt'), name: 'DESA KALINUSU', type: 'text', side: 'back', x: 96, y: 114, w: 368, h: 52, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: false, props: { text: 'KALINUSU', fontFamily: 'Cinzel Decorative', fontSize: 38, fontWeight: '700', fontStyle: 'normal', color: txtOn30, align: 'center', letterSpacing: 2 } },
+        { id: makeId('txt'), name: 'DESA TANAHBAYA', type: 'text', side: 'back', x: 96, y: 114, w: 368, h: 52, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: false, props: { text: 'TANAHBAYA', fontFamily: 'Cinzel Decorative', fontSize: 36, fontWeight: '700', fontStyle: 'normal', color: txtOn30, align: 'center', letterSpacing: 2 } },
         { id: makeId('txt'), name: 'Subjudul Sporty', type: 'text', side: 'back', x: 110, y: 270, w: 340, h: 28, rotation: 0, opacity: 0.9, locked: false, visible: true, clipToVest: false, props: { text: 'KKN UMP • PERIODE 2026', fontFamily: 'Space Grotesk', fontSize: 13, fontWeight: '700', fontStyle: 'normal', color: txtOn60, align: 'center', letterSpacing: 2 } }
       ];
     } else if (patternId === 'pola_minimalis_typo') {
@@ -1327,7 +1327,7 @@
       vestOverrides.silhouette = 'straight';
       vestOverrides.collarOuterColor = c60;
       vestOverrides.bindingColor = c60;
-      var typoId = isLightHex(c60) ? 'kalinusu_groovy_dark' : 'kalinusu_groovy_light';
+      var typoId = isLightHex(c60) ? 'tanahbaya_groovy_dark' : 'tanahbaya_groovy_light';
       var typoUri = findTypoUri(typoId);
       objs = [
         { id: makeId('pkt'), name: 'Saku Miring Kanan', type: 'pocket', side: 'front', x: 112, y: 428, w: 34, h: 124, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: true, props: { variant: 'slanted_welt_trim', fillColor: c60, flapColor: c30, strokeColor: trim, accentColor: c10, stitching: true } },
@@ -1336,8 +1336,8 @@
         { id: makeId('img'), name: 'Logo UMP Punggung', type: 'image', side: 'back', x: 212, y: 84, w: 58, h: 58, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: false, props: { category: 'logo_univ', src: umpLogo, fit: 'contain' } },
         { id: makeId('img'), name: 'Logo KKN Punggung', type: 'image', side: 'back', x: 290, y: 84, w: 58, h: 58, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: false, props: { category: 'logo_kkn', src: kknLogo, fit: 'contain' } },
         typoUri
-          ? { id: makeId('img'), name: 'Tipografi Kalinusu', type: 'image', side: 'back', x: 110, y: 158, w: 340, h: 190, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: false, props: { category: 'typo_preset', src: typoUri, fit: 'contain' } }
-          : { id: makeId('txt'), name: 'Tipografi Kalinusu', type: 'text', side: 'back', x: 100, y: 184, w: 360, h: 64, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: false, props: { text: 'Kalinusu', fontFamily: 'Shrikhand', fontSize: 48, fontWeight: '400', fontStyle: 'normal', color: txtOn60, align: 'center', letterSpacing: 1 } }
+          ? { id: makeId('img'), name: 'Tipografi Tanahbaya', type: 'image', side: 'back', x: 110, y: 158, w: 340, h: 190, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: false, props: { category: 'typo_preset', src: typoUri, fit: 'contain' } }
+          : { id: makeId('txt'), name: 'Tipografi Tanahbaya', type: 'text', side: 'back', x: 100, y: 184, w: 360, h: 64, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: false, props: { text: 'Tanahbaya', fontFamily: 'Shrikhand', fontSize: 48, fontWeight: '400', fontStyle: 'normal', color: txtOn60, align: 'center', letterSpacing: 1 } }
       ];
     } else {
       // Default pola_yoke_klasik (60/30/10)
@@ -1356,7 +1356,7 @@
         { id: makeId('img'), name: 'Logo KKN Dada', type: 'image', side: 'front', x: 356, y: 118, w: 62, h: 62, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: false, props: { category: 'logo_kkn', src: kknLogo, fit: 'contain' } },
         { id: makeId('img'), name: 'Logo UMP Punggung', type: 'image', side: 'back', x: 248, y: 62, w: 60, h: 60, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: false, props: { category: 'logo_univ', src: umpLogo, fit: 'contain' } },
         { id: makeId('txt'), name: 'Judul KKN Punggung', type: 'text', side: 'back', x: 120, y: 130, w: 320, h: 38, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: false, props: { text: 'KKN UMP 2026', fontFamily: 'Oswald', fontSize: 28, fontWeight: '700', fontStyle: 'normal', color: txtOn30, align: 'center', letterSpacing: 2.5 } },
-        { id: makeId('txt'), name: 'Desa Kalinusu', type: 'text', side: 'back', x: 100, y: 235, w: 360, h: 60, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: false, props: { text: 'Desa Kalinusu', fontFamily: 'Berkshire Swash', fontSize: 44, fontWeight: '400', fontStyle: 'normal', color: txtOn60, align: 'center', letterSpacing: 0.5 } }
+        { id: makeId('txt'), name: 'Desa Tanahbaya', type: 'text', side: 'back', x: 100, y: 235, w: 360, h: 60, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: false, props: { text: 'Desa Tanahbaya', fontFamily: 'Berkshire Swash', fontSize: 44, fontWeight: '400', fontStyle: 'normal', color: txtOn60, align: 'center', letterSpacing: 0.5 } }
       ];
     }
 

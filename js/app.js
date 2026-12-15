@@ -351,7 +351,7 @@
       var fontSamples = NS.FONT_OPTIONS.slice(5, 13).map(function (f) {
         return (
           '<button type="button" class="font-preview-card" data-add-font="' + esc(f.id) + '">' +
-          '<span class="fp-sample" style="font-family:' + f.stack + ';">Kalinusu</span>' +
+          '<span class="fp-sample" style="font-family:' + f.stack + ';">Tanahbaya</span>' +
           '<span class="fp-meta">' + esc(f.label) + '</span>' +
           '</button>'
         );
@@ -359,16 +359,16 @@
 
       drawer.innerHTML =
         '<div class="panel-section">' +
-        '<h3 class="panel-title">Karya Tipografi "Desa Kalinusu" (Siap Tempel)</h3>' +
+        '<h3 class="panel-title">Karya Tipografi "Desa Tanahbaya" (Siap Tempel)</h3>' +
         '<div class="preset-logo-grid">' + typoCards + '</div>' +
         '</div>' +
         '<div class="panel-section">' +
         '<h3 class="panel-title">Tambah Teks Cepat (Bisa Diedit & Curve)</h3>' +
         '<div class="text-preset-stack">' +
         '<button type="button" class="btn-primary-full" data-add-text-preset="free">+ Tambah Teks Bebas</button>' +
-        '<button type="button" class="text-preset-btn" data-add-text-preset="desa"><strong>Desa Kalinusu (Swash Elegan)</strong><span>Desa Kalinusu</span></button>' +
-        '<button type="button" class="text-preset-btn" data-add-text-preset="kalinusu_art"><strong>DESA KALINUSU (Art Nouveau)</strong><span>DESA KALINUSU</span></button>' +
-        '<button type="button" class="text-preset-btn" data-add-text-preset="kalinusu_groovy"><strong>Kalinusu (Groovy Retro)</strong><span>Kalinusu</span></button>' +
+        '<button type="button" class="text-preset-btn" data-add-text-preset="desa"><strong>Desa Tanahbaya (Swash Elegan)</strong><span>Desa Tanahbaya</span></button>' +
+        '<button type="button" class="text-preset-btn" data-add-text-preset="tanahbaya_art"><strong>DESA TANAHBAYA (Art Nouveau)</strong><span>DESA TANAHBAYA</span></button>' +
+        '<button type="button" class="text-preset-btn" data-add-text-preset="tanahbaya_groovy"><strong>Tanahbaya (Groovy Retro)</strong><span>Tanahbaya</span></button>' +
         '<button type="button" class="text-preset-btn" data-add-text-preset="kkn"><strong>Judul KKN</strong><span>KKN UMP 2026</span></button>' +
         '<button type="button" class="text-preset-btn" data-add-text-preset="univ"><strong>Nama Universitas</strong><span>UNIVERSITAS MUHAMMADIYAH PURWOKERTO</span></button>' +
         '<button type="button" class="text-preset-btn" data-add-text-preset="anggota"><strong>Nama & Jabatan Anggota</strong><span>BUDI SANTOSO\nTIM INFORMATIKA</span></button>' +
@@ -1111,7 +1111,7 @@
         return;
       }
 
-      // Add Typo Preset Artwork (Desa Kalinusu)
+      // Add Typo Preset Artwork (Desa Tanahbaya)
       var typoBtn = e.target.closest('[data-typo-preset]');
       if (typoBtn) {
         var tpid = typoBtn.getAttribute('data-typo-preset');
@@ -1298,11 +1298,11 @@
         var specs = {
           free: { name: 'Teks Bebas', text: 'Teks Kustom', font: 'Plus Jakarta Sans', size: 22, weight: '700', col: '#18181B', w: 220, h: 36, y: 260 },
           kkn: { name: 'Judul KKN', text: 'KKN UMP 2026', font: 'Oswald', size: 28, weight: '700', col: '#18181B', w: 300, h: 42, y: 120 },
-          desa: { name: 'Desa Kalinusu (Swash)', text: 'Desa Kalinusu', font: 'Berkshire Swash', size: 42, weight: '400', col: '#FFFFFF', w: 340, h: 60, y: 230 },
-          kalinusu_art: { name: 'DESA KALINUSU (Art Nouveau)', text: 'DESA KALINUSU', font: 'Cinzel Decorative', size: 32, weight: '700', col: '#FFFFFF', w: 360, h: 54, y: 170 },
-          kalinusu_groovy: { name: 'Kalinusu (Groovy Retro)', text: 'Kalinusu', font: 'Shrikhand', size: 46, weight: '400', col: '#FFFFFF', w: 320, h: 64, y: 220 },
+          desa: { name: 'Desa Tanahbaya (Swash)', text: 'Desa Tanahbaya', font: 'Berkshire Swash', size: 42, weight: '400', col: '#FFFFFF', w: 340, h: 60, y: 230 },
+          tanahbaya_art: { name: 'DESA TANAHBAYA (Art Nouveau)', text: 'DESA TANAHBAYA', font: 'Cinzel Decorative', size: 30, weight: '700', col: '#FFFFFF', w: 360, h: 54, y: 170 },
+          tanahbaya_groovy: { name: 'Tanahbaya (Groovy Retro)', text: 'Tanahbaya', font: 'Shrikhand', size: 44, weight: '400', col: '#FFFFFF', w: 340, h: 64, y: 220 },
           univ: { name: 'Nama Universitas', text: 'UNIVERSITAS MUHAMMADIYAH PURWOKERTO', font: 'Plus Jakarta Sans', size: 12, weight: '700', col: '#FFFFFF', w: 340, h: 30, y: 175 },
-          tahun: { name: 'Tahun & Lokasi', text: 'DESA KALINUSU • 2026', font: 'Oswald', size: 16, weight: '600', col: '#EFE6D5', w: 260, h: 30, y: 310 },
+          tahun: { name: 'Tahun & Lokasi', text: 'DESA TANAHBAYA • 2026', font: 'Oswald', size: 16, weight: '600', col: '#EFE6D5', w: 260, h: 30, y: 310 },
           anggota: { name: 'Nama & Jabatan', text: 'BUDI SANTOSO\nTIM INFORMATIKA', font: 'Plus Jakarta Sans', size: 14, weight: '700', col: '#FFFFFF', w: 180, h: 44, y: 140 }
         };
         var sp = specs[kind] || specs.free;

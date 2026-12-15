@@ -91,7 +91,7 @@
     { id: 'pola_yoke_lengkung', name: 'Pola 3: Yoke Melengkung', desc: 'Potongan yoke lengkung ala Episode Karanggede' },
     { id: 'pola_cargo_twotone', name: 'Pola 4: Cargo Two-Tone & Buckle', desc: 'Shoulder cap + zip dada + cargo flap kontras + gesper samping' },
     { id: 'pola_diagonal_sporty', name: 'Pola 5: Diagonal Sporty', desc: 'Panel miring dinamis + list reflektif gaya futuristic' },
-    { id: 'pola_minimalis_typo', name: 'Pola 6: Minimalis Tipografi', desc: 'Badan polos bersih 1 warna + fokus tipografi Kalinusu' }
+    { id: 'pola_minimalis_typo', name: 'Pola 6: Minimalis Tipografi', desc: 'Badan polos bersih 1 warna + fokus tipografi Tanahbaya' }
   ];
 
   NS.PALETTE_CATEGORIES = PALETTE_CATEGORIES;
