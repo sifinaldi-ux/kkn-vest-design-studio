@@ -3,13 +3,17 @@
   var NS = (window.VestDesignStudio = window.VestDesignStudio || {});
 
   var PALETTE_CATEGORIES = [
-    { id: 'all', label: 'Semua (31)' },
+    { id: 'all', label: 'Semua (48)' },
     { id: 'top5', label: '★ Top 5 Shortlist' },
     { id: 'pastel', label: 'Pastel & Playful' },
     { id: 'sporty', label: 'Sporty & Futuristic' },
     { id: 'nature', label: 'Nature & Earth Tone' },
     { id: 'retro', label: 'Retro & Vintage' },
-    { id: 'experimental', label: 'Experimental' }
+    { id: 'experimental', label: 'Experimental' },
+    { id: 'toystory', label: 'Toy Story (5)' },
+    { id: 'gundam', label: 'Gundam (5)' },
+    { id: 'stitch', label: 'Stitch (2)' },
+    { id: 'pokemon', label: 'Pokémon (5)' }
   ];
 
   // Each palette follows 60% (base) / 30% (secondary) / 10% (accent)
@@ -53,7 +57,32 @@
     { id: '27_acid_minimal', num: '27', name: 'Acid Minimal', category: 'experimental', top5: false, vibe: 'Hitam arang minimal, krem bersih, dan acid lime', base: '#252725', secondary: '#EEE9D9', accent: '#C4D94B', trim: '#111211', pocket: '#EEE9D9', textOnDark: '#F4F4F5', textOnLight: '#181A18' },
     { id: '28_petrol_vintage', num: '28', name: 'Petrol Vintage', category: 'experimental', top5: true, vibe: '★ Top 5 — paling mature, berkarakter & elegan', base: '#285A63', secondary: '#D8D7CE', accent: '#CF754C', trim: '#17363C', pocket: '#D8D7CE', textOnDark: '#F4F4F2', textOnLight: '#17363C' },
     { id: '29_cherry_cola', num: '29', name: 'Cherry Cola', category: 'experimental', top5: false, vibe: 'Merah ceri gelap, pink lembut, dan plum pekat', base: '#8C263B', secondary: '#E6A5B1', accent: '#49313B', trim: '#49313B', pocket: '#E6A5B1', textOnDark: '#FFF5F7', textOnLight: '#49313B' },
-    { id: '30_arctic', num: '30', name: 'Arctic', category: 'experimental', top5: false, vibe: 'Biru es kutub, mint dingin, dan ungu lavender', base: '#B5C8E2', secondary: '#B8D9CC', accent: '#9B8DBD', trim: '#394B63', pocket: '#B8D9CC', textOnDark: '#FFFFFF', textOnLight: '#283547' }
+    { id: '30_arctic', num: '30', name: 'Arctic', category: 'experimental', top5: false, vibe: 'Biru es kutub, mint dingin, dan ungu lavender', base: '#B5C8E2', secondary: '#B8D9CC', accent: '#9B8DBD', trim: '#394B63', pocket: '#B8D9CC', textOnDark: '#FFFFFF', textOnLight: '#283547' },
+
+    // 6. Toy Story (32-36)
+    { id: '32_buzz_lightyear', num: '32', name: 'Buzz Lightyear', franchise: 'Toy Story', category: 'toystory', top5: false, vibe: 'Toy Story — Space Green, Galactic Purple & Cosmic White', base: '#6F9E4A', secondary: '#F4F4F0', accent: '#62468A', trim: '#3A2854', pocket: '#F4F4F0', textOnDark: '#FFFFFF', textOnLight: '#2D3A22' },
+    { id: '33_woody', num: '33', name: 'Woody', franchise: 'Toy Story', category: 'toystory', top5: false, vibe: 'Toy Story — Cowboy Yellow, Denim Blue & Leather Brown', base: '#3B5B8C', secondary: '#E5B742', accent: '#6E4229', trim: '#3D2315', pocket: '#E5B742', textOnDark: '#FAF5E8', textOnLight: '#2B1B11' },
+    { id: '34_jessie', num: '34', name: 'Jessie', franchise: 'Toy Story', category: 'toystory', top5: false, vibe: 'Toy Story — Western Red, Bright Yellow & Denim Blue', base: '#C63A35', secondary: '#F0C643', accent: '#34568B', trim: '#1F3457', pocket: '#F0C643', textOnDark: '#FFFFFF', textOnLight: '#1F3457' },
+    { id: '35_emperor_zurg', num: '35', name: 'Emperor Zurg', franchise: 'Toy Story', category: 'toystory', top5: false, vibe: 'Toy Story — Dark Purple, Crimson Red & Gunmetal Grey', base: '#3E2559', secondary: '#4A4F57', accent: '#B52B3B', trim: '#231433', pocket: '#4A4F57', textOnDark: '#F4F4F5', textOnLight: '#231433' },
+    { id: '36_stinky_pete', num: '36', name: 'Stinky Pete', franchise: 'Toy Story', category: 'toystory', top5: false, vibe: 'Toy Story — Mustard Gold, Deep Brown & Dusty Green', base: '#543726', secondary: '#C99A3B', accent: '#6E7F68', trim: '#332016', pocket: '#C99A3B', textOnDark: '#FAF3E3', textOnLight: '#332016' },
+
+    // 7. Gundam (37-41)
+    { id: '37_rx78_gundam', num: '37', name: 'RX-78-2 Gundam', franchise: 'Gundam', category: 'gundam', top5: false, vibe: 'Gundam — Gundam White, Gundam Blue & Gundam Red', base: '#F2F3F0', secondary: '#2B5BA8', accent: '#C83232', trim: '#183463', pocket: '#F2F3F0', textOnDark: '#FFFFFF', textOnLight: '#183463' },
+    { id: '38_chars_zaku_ii', num: '38', name: "Char's Zaku II", franchise: 'Gundam', category: 'gundam', top5: false, vibe: 'Gundam — Char Red, Dark Burgundy & Charcoal Grey', base: '#B84349', secondary: '#6B232D', accent: '#36393F', trim: '#222428', pocket: '#6B232D', textOnDark: '#FAF4F5', textOnLight: '#222428' },
+    { id: '39_gundam_barbatos', num: '39', name: 'Gundam Barbatos', franchise: 'Gundam', category: 'gundam', top5: false, vibe: 'Gundam — White, Deep Blue & Crimson Red', base: '#F3F2ED', secondary: '#1F3561', accent: '#B32837', trim: '#142240', pocket: '#F3F2ED', textOnDark: '#FFFFFF', textOnLight: '#142240' },
+    { id: '40_gundam_aerial', num: '40', name: 'Gundam Aerial', franchise: 'Gundam', category: 'gundam', top5: false, vibe: 'Gundam — White, Pale Blue & Red', base: '#F4F6F8', secondary: '#8CB7D9', accent: '#C93B43', trim: '#2A4A66', pocket: '#8CB7D9', textOnDark: '#FFFFFF', textOnLight: '#1F364A' },
+    { id: '41_unicorn_gundam', num: '41', name: 'Unicorn Gundam', franchise: 'Gundam', category: 'gundam', top5: false, vibe: 'Gundam — White, Electric Blue & Red', base: '#F5F5F7', secondary: '#2563EB', accent: '#D62839', trim: '#173A8A', pocket: '#F5F5F7', textOnDark: '#FFFFFF', textOnLight: '#173A8A' },
+
+    // 8. Stitch (42-43)
+    { id: '42_stitch', num: '42', name: 'Stitch', franchise: 'Stitch', category: 'stitch', top5: false, vibe: 'Stitch — Ocean Blue, Deep Blue & Light Cyan', base: '#2D6FA8', secondary: '#1C3D6E', accent: '#8ED1E6', trim: '#122747', pocket: '#8ED1E6', textOnDark: '#FFFFFF', textOnLight: '#122747' },
+    { id: '43_experiment_626', num: '43', name: 'Experiment 626', franchise: 'Stitch', category: 'stitch', top5: false, vibe: 'Stitch — Dark Blue, Electric Blue & Purple', base: '#1B2E59', secondary: '#2D7DD2', accent: '#6C4E99', trim: '#111D38', pocket: '#2D7DD2', textOnDark: '#FFFFFF', textOnLight: '#111D38' },
+
+    // 9. Pokémon (44-48)
+    { id: '44_charizard', num: '44', name: 'Charizard', franchise: 'Pokémon', category: 'pokemon', top5: false, vibe: 'Pokémon — Flame Orange, Deep Blue & Sand Cream', base: '#D96B2B', secondary: '#1F4E5F', accent: '#EFE0B9', trim: '#14323D', pocket: '#EFE0B9', textOnDark: '#FFF8EC', textOnLight: '#14323D' },
+    { id: '45_greninja', num: '45', name: 'Greninja', franchise: 'Pokémon', category: 'pokemon', top5: false, vibe: 'Pokémon — Ninja Blue, Charcoal Black & Crimson Pink', base: '#2B4D8C', secondary: '#24272E', accent: '#D45B7A', trim: '#15171C', pocket: '#24272E', textOnDark: '#F8FAFC', textOnLight: '#15171C' },
+    { id: '46_decidueye', num: '46', name: 'Decidueye', franchise: 'Pokémon', category: 'pokemon', top5: false, vibe: 'Pokémon — Forest Olive, Rust Brown & Beige', base: '#4A6343', secondary: '#E6DAC3', accent: '#9E4E34', trim: '#2B3B27', pocket: '#E6DAC3', textOnDark: '#F7F3EA', textOnLight: '#2B3B27' },
+    { id: '47_lucario', num: '47', name: 'Lucario', franchise: 'Pokémon', category: 'pokemon', top5: false, vibe: 'Pokémon — Steel Blue, Charcoal & Sand Beige', base: '#3C6E9C', secondary: '#2B2F36', accent: '#DDD1B8', trim: '#1A1D22', pocket: '#DDD1B8', textOnDark: '#F8FAFC', textOnLight: '#1A1D22' },
+    { id: '48_gengar', num: '48', name: 'Gengar', franchise: 'Pokémon', category: 'pokemon', top5: false, vibe: 'Pokémon — Royal Purple, Deep Red & Cream', base: '#4E376E', secondary: '#EFE8D8', accent: '#A32A3C', trim: '#2F1F45', pocket: '#EFE8D8', textOnDark: '#FAF6EE', textOnLight: '#2F1F45' }
   ];
 
   var PATTERN_LAYOUTS = [

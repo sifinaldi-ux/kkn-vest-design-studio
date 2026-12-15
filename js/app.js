@@ -198,8 +198,12 @@
           '<span style="background:' + p.accent + ';" title="10% Aksen: ' + p.accent + '"></span>' +
           '<span style="background:' + p.trim + ';" title="List/Border: ' + p.trim + '"></span>' +
           '</div>' +
-          '<div class="palette-name">' + esc((p.num ? p.num + '. ' : '') + p.name) + (p.top5 ? ' <span class="top5-badge">TOP 5</span>' : '') + '</div>' +
-          '<div class="palette-hex-row">' + esc(c1) + ' • ' + esc(c2) + ' • ' + esc(p.accent) + '</div>' +
+          '<div class="palette-name">' + esc((p.num ? p.num + '. ' : '') + p.name) + (p.top5 ? ' <span class="top5-badge">TOP 5</span>' : '') + (p.franchise ? ' <span class="top5-badge" style="background:#e0e7ff;color:#3730a3;">' + esc(p.franchise) + '</span>' : '') + '</div>' +
+          '<div class="palette-hex-row">' +
+          '<span data-copy-hex="' + esc(c1) + '" title="Klik untuk Copy HEX" style="cursor:copy;">' + esc(c1) + '</span> • ' +
+          '<span data-copy-hex="' + esc(c2) + '" title="Klik untuk Copy HEX" style="cursor:copy;">' + esc(c2) + '</span> • ' +
+          '<span data-copy-hex="' + esc(p.accent) + '" title="Klik untuk Copy HEX" style="cursor:copy;">' + esc(p.accent) + '</span>' +
+          '</div>' +
           '<div class="palette-vibe">' + esc(p.vibe) + '</div>' +
           '</button>'
         );
@@ -941,6 +945,17 @@
         var curPal = (NS.COLOR_PALETTES || []).filter(function (x) { return x.id === activePaletteId; })[0] || (NS.COLOR_PALETTES && NS.COLOR_PALETTES[0]);
         Store.applyPatternLayout(activePatternId, curPal, swapPaletteColors);
         showToast('Pola diterapkan dengan palet "' + (curPal ? curPal.name : '') + '"!');
+        return;
+      }
+
+      var copyHexEl = e.target.closest('[data-copy-hex]');
+      if (copyHexEl) {
+        e.stopPropagation();
+        var hexVal = copyHexEl.getAttribute('data-copy-hex');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(hexVal).catch(function () {});
+        }
+        showToast('Kode HEX ' + hexVal + ' disalin!');
         return;
       }
 
