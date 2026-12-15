@@ -82,6 +82,29 @@
       );
     }
 
+    if (v === 'cargo_twotone_snap') {
+      var flH = Math.round(h * 0.34);
+      return (
+        '<rect x="2" y="4" width="' + (w - 4) + '" height="' + (h - 4) + '" rx="' + crv + '" fill="#000000" opacity="0.14"/>' +
+        '<rect x="0" y="0" width="' + w + '" height="' + (h - 3) + '" rx="' + crv + '" fill="' + fill + '" stroke="' + stroke + '" stroke-width="1.4"/>' +
+        // Dual pleated cargo bellows like Vest_Creame_2_Cargo_TwoTone
+        '<rect x="' + (w * 0.24) + '" y="' + flH + '" width="' + (w * 0.1) + '" height="' + (h - flH - 8) + '" fill="' + shade(fill, -16) + '"/>' +
+        '<rect x="' + (w * 0.66) + '" y="' + flH + '" width="' + (w * 0.1) + '" height="' + (h - flH - 8) + '" fill="' + shade(fill, -16) + '"/>' +
+        // Contrast pointed flap + center metal snap button
+        '<path d="M0,' + Math.min(crv, 6) + ' Q0,0 ' + Math.min(crv, 6) + ',0 L' + (w - Math.min(crv, 6)) + ',0 Q' + w + ',0 ' + w + ',' + Math.min(crv, 6) + ' L' + w + ',' + (flH - 6) + ' L' + (w / 2) + ',' + (flH + 9) + ' L0,' + (flH - 6) + ' Z" fill="' + flap + '" stroke="' + stroke + '" stroke-width="1.4"/>' +
+        '<circle cx="' + (w / 2) + '" cy="' + (flH - 3) + '" r="6" fill="' + accent + '" stroke="' + stroke + '" stroke-width="1.2"/>' +
+        '<circle cx="' + (w / 2) + '" cy="' + (flH - 3) + '" r="2.2" fill="#FFFFFF" opacity="0.45"/>' +
+        (stitch ? '<rect x="4" y="4" width="' + (w - 8) + '" height="' + (h - 11) + '" rx="' + Math.max(1, crv - 2) + '" fill="none"' + stitchAttr + '/>' : '')
+      );
+    }
+
+    if (v === 'slanted_welt_trim') {
+      return (
+        '<polygon points="0,0 ' + (w * 0.42) + ',0 ' + w + ',' + h + ' ' + (w * 0.58) + ',' + h + '" fill="' + flap + '" stroke="' + stroke + '" stroke-width="1.4"/>' +
+        '<line x1="' + (w * 0.2) + '" y1="4" x2="' + (w * 0.78) + '" y2="' + (h - 4) + '" stroke="' + stroke + '" stroke-width="0.9" stroke-dasharray="3,2" opacity="0.65"/>'
+      );
+    }
+
     if (v === 'cargo_3d') {
       var fH = Math.round(h * 0.32);
       return (
@@ -152,6 +175,22 @@
       return (
         '<rect x="0" y="0" width="' + w + '" height="' + h + '" rx="3" fill="' + fill + '" stroke="' + stroke + '" stroke-width="1.2"/>' +
         '<line x1="2" y1="' + (h * 0.72) + '" x2="' + (w - 2) + '" y2="' + (h * 0.72) + '" stroke="' + stroke + '" stroke-width="1" opacity="0.6"/>'
+      );
+    }
+
+    if (v === 'side_buckle') {
+      return (
+        '<rect x="0" y="' + (h * 0.14) + '" width="' + w + '" height="' + (h * 0.72) + '" rx="3" fill="' + fill + '" stroke="' + stroke + '" stroke-width="1.3"/>' +
+        '<rect x="' + (w * 0.32) + '" y="0" width="' + (w * 0.36) + '" height="' + h + '" rx="3" fill="' + stroke + '" stroke="#09090B" stroke-width="1"/>' +
+        '<rect x="' + (w * 0.44) + '" y="' + (h * 0.2) + '" width="' + (w * 0.12) + '" height="' + (h * 0.6) + '" rx="1" fill="' + fill + '" opacity="0.85"/>'
+      );
+    }
+
+    if (v === 'back_vent_flap') {
+      return (
+        '<rect x="0" y="' + (h * 0.55) + '" width="' + w + '" height="' + (h * 0.45) + '" fill="#000000" opacity="0.16"/>' +
+        '<rect x="0" y="0" width="' + w + '" height="' + (h * 0.78) + '" rx="2" fill="' + fill + '" stroke="' + stroke + '" stroke-width="1.2"/>' +
+        '<line x1="4" y1="' + (h * 0.6) + '" x2="' + (w - 4) + '" y2="' + (h * 0.6) + '" stroke="' + stroke + '" stroke-width="0.8" stroke-dasharray="3,2.5" opacity="0.55"/>'
       );
     }
 
@@ -400,6 +439,9 @@
     } else if (v === 'corner_arc') {
       var dArc = 'M0,0 L' + w + ',0 Q' + (w * 0.86) + ',' + (h * 0.86) + ' 0,' + h + ' Z';
       body = '<path d="' + dArc + '" fill="' + fill + '"' + stAttr + '/>';
+    } else if (v === 'shoulder_cap') {
+      var dCap = 'M0,0 L' + w + ',0 L' + w + ',' + (h * 0.45) + ' Q' + (w * 0.55) + ',' + (h * 0.72) + ' 0,' + h + ' Z';
+      body = '<path d="' + dCap + '" fill="' + fill + '"' + stAttr + '/>';
     } else if (v.indexOf('motif_') === 0) {
       var patId = 'pat_' + String(obj.id || 'm').replace(/[^a-zA-Z0-9_-]/g, '') + (forExport ? '_ex' : '_cv');
       var patCol = p.patternColor || (sw > 0 ? stroke : shade(fill, -26));
@@ -492,6 +534,7 @@
       { label: 'Gelombang Atas (Wave)', variant: 'wave_top', w: 460, h: 220, x: 50, y: 400, radius: 0 },
       { label: 'Gelombang Bawah (Wave)', variant: 'wave_bottom', w: 460, h: 200, x: 50, y: 36, radius: 0 },
       { label: 'Blok Chevron V Atas', variant: 'chevron_block', w: 460, h: 200, x: 50, y: 36, radius: 0 },
+      { label: 'Panel Pundak Samping', variant: 'shoulder_cap', w: 155, h: 120, x: 52, y: 36, radius: 0 },
       { label: 'Aksen Lengkung Sudut', variant: 'corner_arc', w: 230, h: 200, x: 50, y: 36, radius: 0 }
     ],
     motifs: [
@@ -510,7 +553,9 @@
       { label: 'Saku Resleting Horizontal', variant: 'zip_horiz', w: 124, h: 52 },
       { label: 'Saku Resleting Vertikal', variant: 'zip_vert', w: 112, h: 128 },
       { label: 'Saku Miring Welt', variant: 'slanted_welt', w: 124, h: 116 },
-      { label: 'Saku Cargo 2-in-1', variant: 'cargo_2in1', w: 134, h: 152 }
+      { label: 'Saku Miring List Kontras', variant: 'slanted_welt_trim', w: 34, h: 118 },
+      { label: 'Saku Cargo 2-in-1', variant: 'cargo_2in1', w: 134, h: 152 },
+      { label: 'Cargo Lipat + Snap Kontras', variant: 'cargo_twotone_snap', w: 134, h: 150 }
     ],
     patches: [
       { label: 'Velcro / Nametag', variant: 'velcro_rect', w: 110, h: 30, labelTxt: 'NAMA ANGGOTA' },
@@ -519,7 +564,9 @@
       { label: 'Patch Perisai', variant: 'shield_badge', w: 64, h: 74, labelTxt: 'UMP' },
       { label: 'Strap Kancing Tengah', variant: 'snap_strap', w: 66, h: 32, labelTxt: '' },
       { label: 'Tab Bahu (Loop)', variant: 'shoulder_loop', w: 18, h: 36, labelTxt: '' },
-      { label: 'Gantungan D-Ring', variant: 'd_ring', w: 26, h: 32, labelTxt: '' }
+      { label: 'Gantungan D-Ring', variant: 'd_ring', w: 26, h: 32, labelTxt: '' },
+      { label: 'Gesper Pinggang Samping', variant: 'side_buckle', w: 34, h: 20, labelTxt: '' },
+      { label: 'Storm Flap Punggung', variant: 'back_vent_flap', w: 390, h: 34, labelTxt: '' }
     ],
     stripes: [
       { label: 'Garis Pembatas Penuh', variant: 'band', w: 424, h: 16 },

@@ -11,7 +11,12 @@
     { id: 'Oswald', label: 'Oswald (Varsity/Outdoor)', stack: "'Oswald', sans-serif", category: 'Display' },
     { id: 'Space Grotesk', label: 'Space Grotesk (Tech)', stack: "'Space Grotesk', sans-serif", category: 'Sans' },
     { id: 'Cinzel', label: 'Cinzel (Klasik Resmi)', stack: "'Cinzel', serif", category: 'Serif' },
+    { id: 'Cinzel Decorative', label: 'Cinzel Decorative (Ref Kanvas Paramu)', stack: "'Cinzel Decorative', serif", category: 'Display' },
+    { id: 'Cormorant Garamond', label: 'Cormorant Garamond (Ref Jepara)', stack: "'Cormorant Garamond', serif", category: 'Serif' },
     { id: 'Playfair Display', label: 'Playfair Display (Elegan)', stack: "'Playfair Display', serif", category: 'Serif' },
+    { id: 'Berkshire Swash', label: 'Berkshire Swash (Ref Karanggede)', stack: "'Berkshire Swash', serif", category: 'Script' },
+    { id: 'Shrikhand', label: 'Shrikhand (Groovy Retro Ref Tlogorejo)', stack: "'Shrikhand', cursive", category: 'Display' },
+    { id: 'Lobster', label: 'Lobster (Retro Script)', stack: "'Lobster', cursive", category: 'Script' },
     { id: 'Oleo Script', label: 'Oleo Script (Latin Bulat)', stack: "'Oleo Script', cursive", category: 'Script' },
     { id: 'Courgette', label: 'Courgette (Latin Halus)', stack: "'Courgette', cursive", category: 'Script' },
     { id: 'Pacifico', label: 'Pacifico (Brush Retro)', stack: "'Pacifico', cursive", category: 'Script' },
@@ -28,10 +33,13 @@
 
   var COLLAR_OPTIONS = [
     { id: 'v_neck', label: 'V-Neck Klasik' },
-    { id: 'stand_up', label: 'Stand-Up Collar' },
+    { id: 'stand_up_full', label: 'Stand-Up Full-Zip (Ref)' },
+    { id: 'folded_full', label: 'Folded Kemeja Penuh (Ref)' },
+    { id: 'high_neck', label: 'High-Neck Funnel' },
+    { id: 'stand_up', label: 'Stand-Up V-Open' },
     { id: 'shanghai', label: 'Kerah Shanghai' },
     { id: 'crew_neck', label: 'Crew / O-Neck' },
-    { id: 'folded', label: 'Folded Shirt Collar' }
+    { id: 'folded', label: 'Folded V-Lapel' }
   ];
 
   function deepClone(obj) {
@@ -1199,6 +1207,167 @@
     notify();
   }
 
+  function findTypoUri(id) {
+    var list = NS.TYPO_PRESETS || [];
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].id === id) return list[i].dataUri;
+    }
+    return '';
+  }
+
+  function applyPatternLayout(patternId, palette, swapPrimarySecondary) {
+    var pal = palette || (NS.COLOR_PALETTES && NS.COLOR_PALETTES[0]) || {
+      name: 'Ivy League', base: '#713B48', secondary: '#E9E0CC', accent: '#3D634D', trim: '#47222B', pocket: '#E9E0CC', textOnDark: '#F5EFE2', textOnLight: '#47222B'
+    };
+    var c60 = swapPrimarySecondary ? pal.secondary : pal.base;
+    var c30 = swapPrimarySecondary ? pal.base : pal.secondary;
+    var c10 = pal.accent || c30;
+    var trim = pal.trim || '#18181B';
+    var txtOn60 = isLightHex(c60) ? (pal.textOnLight || '#18181B') : (pal.textOnDark || '#FFFFFF');
+    var txtOn30 = isLightHex(c30) ? (pal.textOnLight || '#18181B') : (pal.textOnDark || '#FFFFFF');
+    var kknLogo = findPresetUri('tema2_icon');
+    var umpLogo = findPresetUri('ump_biru');
+    var objs = [];
+    var vestOverrides = {
+      baseColor: c60,
+      collarOuterColor: trim,
+      collarInnerColor: c30,
+      bindingColor: c30,
+      zipperColor: '#18181B',
+      zipperPullColor: c10,
+      fabric: 'drill',
+      collarStyle: 'v_neck',
+      closureType: 'zipper',
+      silhouette: 'j_curve',
+      centerBinding: false,
+      showCollar: true,
+      showClosure: true,
+      showBinding: true
+    };
+
+    if (patternId === 'pola_strawberry_matcha') {
+      vestOverrides.collarStyle = 'v_neck';
+      vestOverrides.silhouette = 'straight';
+      vestOverrides.bindingColor = c30;
+      objs = [
+        { id: makeId('shp'), name: 'Yoke Atas Depan', type: 'shape', side: 'front', x: 50, y: 36, w: 460, h: 175, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: true, props: { variant: 'rect', fillColor: c30, strokeColor: trim, strokeWidth: 0, borderRadius: 0 } },
+        { id: makeId('shp'), name: 'Yoke Atas Punggung', type: 'shape', side: 'back', x: 50, y: 36, w: 460, h: 165, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: true, props: { variant: 'rect', fillColor: c30, strokeColor: trim, strokeWidth: 0, borderRadius: 0 } },
+        { id: makeId('pkt'), name: 'Saku Dada Kanan', type: 'pocket', side: 'front', x: 118, y: 224, w: 120, h: 118, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: true, props: { variant: 'flap_box', fillColor: c60, flapColor: c10, strokeColor: trim, accentColor: c30, stitching: true } },
+        { id: makeId('pkt'), name: 'Saku Dada Kiri', type: 'pocket', side: 'front', x: 322, y: 224, w: 120, h: 118, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: true, props: { variant: 'flap_box', fillColor: c60, flapColor: c10, strokeColor: trim, accentColor: c30, stitching: true } },
+        { id: makeId('pat'), name: 'D-Ring Kanan', type: 'patch', side: 'front', x: 165, y: 356, w: 26, h: 32, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: false, props: { variant: 'd_ring', fillColor: c30, strokeColor: trim, textColor: '#FFFFFF', label: '' } },
+        { id: makeId('pat'), name: 'D-Ring Kiri', type: 'patch', side: 'front', x: 369, y: 356, w: 26, h: 32, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: false, props: { variant: 'd_ring', fillColor: c30, strokeColor: trim, textColor: '#FFFFFF', label: '' } },
+        { id: makeId('pkt'), name: 'Saku Cargo Bawah Kanan', type: 'pocket', side: 'front', x: 110, y: 404, w: 134, h: 156, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: true, props: { variant: 'cargo_twotone_snap', fillColor: c60, flapColor: c10, strokeColor: trim, accentColor: c30, stitching: true } },
+        { id: makeId('pkt'), name: 'Saku Cargo Bawah Kiri', type: 'pocket', side: 'front', x: 316, y: 404, w: 134, h: 156, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: true, props: { variant: 'cargo_twotone_snap', fillColor: c60, flapColor: c10, strokeColor: trim, accentColor: c30, stitching: true } },
+        { id: makeId('pat'), name: 'Nametag Dada', type: 'patch', side: 'front', x: 332, y: 166, w: 96, h: 24, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: false, props: { variant: 'velcro_rect', fillColor: '#FFFFFF', strokeColor: trim, textColor: trim, label: 'NAMA' } },
+        { id: makeId('img'), name: 'Logo KKN Dada', type: 'image', side: 'front', x: 350, y: 98, w: 60, h: 60, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: false, props: { category: 'logo_kkn', src: kknLogo, fit: 'contain' } },
+        { id: makeId('txt'), name: 'Episode Kalinusu', type: 'text', side: 'back', x: 100, y: 94, w: 360, h: 62, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: false, props: { text: 'Desa Kalinusu', fontFamily: 'Berkshire Swash', fontSize: 42, fontWeight: '400', fontStyle: 'normal', color: txtOn30, align: 'center', letterSpacing: 0.5 } },
+        { id: makeId('txt'), name: 'Subjudul KKN', type: 'text', side: 'back', x: 110, y: 222, w: 340, h: 30, rotation: 0, opacity: 0.9, locked: false, visible: true, clipToVest: false, props: { text: 'KKN UMP • PERIODE 2026', fontFamily: 'Plus Jakarta Sans', fontSize: 13, fontWeight: '700', fontStyle: 'normal', color: txtOn60, align: 'center', letterSpacing: 2 } }
+      ];
+    } else if (patternId === 'pola_yoke_lengkung') {
+      vestOverrides.collarStyle = 'stand_up_full';
+      vestOverrides.silhouette = 'straight';
+      vestOverrides.collarOuterColor = c30;
+      vestOverrides.bindingColor = trim;
+      objs = [
+        { id: makeId('shp'), name: 'Yoke Lengkung Depan', type: 'shape', side: 'front', x: 50, y: 36, w: 460, h: 175, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: true, props: { variant: 'rect', fillColor: c30, strokeColor: trim, strokeWidth: 0, borderRadius: 0, curve: -48 } },
+        { id: makeId('shp'), name: 'Yoke Lengkung Punggung', type: 'shape', side: 'back', x: 50, y: 36, w: 460, h: 195, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: true, props: { variant: 'rect', fillColor: c30, strokeColor: trim, strokeWidth: 0, borderRadius: 0, curve: -58 } },
+        { id: makeId('pkt'), name: 'Saku Dada Zip Kanan', type: 'pocket', side: 'front', x: 118, y: 245, w: 120, h: 42, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: true, props: { variant: 'zip_horiz', fillColor: c60, flapColor: c10, strokeColor: trim, accentColor: trim, stitching: true } },
+        { id: makeId('pkt'), name: 'Saku Dada Zip Kiri', type: 'pocket', side: 'front', x: 322, y: 245, w: 120, h: 42, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: true, props: { variant: 'zip_horiz', fillColor: c60, flapColor: c10, strokeColor: trim, accentColor: trim, stitching: true } },
+        { id: makeId('pkt'), name: 'Saku Miring Kanan', type: 'pocket', side: 'front', x: 114, y: 430, w: 34, h: 124, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: true, props: { variant: 'slanted_welt_trim', fillColor: c60, flapColor: c30, strokeColor: trim, accentColor: c10, stitching: true } },
+        { id: makeId('pkt'), name: 'Saku Miring Kiri', type: 'pocket', side: 'front', x: 412, y: 430, w: 34, h: 124, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: true, props: { variant: 'slanted_welt_trim', fillColor: c60, flapColor: c30, strokeColor: trim, accentColor: c10, stitching: true } },
+        { id: makeId('img'), name: 'Logo KKN Dada', type: 'image', side: 'front', x: 356, y: 126, w: 62, h: 62, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: false, props: { category: 'logo_kkn', src: kknLogo, fit: 'contain' } },
+        { id: makeId('txt'), name: 'Label Episode', type: 'text', side: 'back', x: 140, y: 86, w: 280, h: 32, rotation: -6, opacity: 1, locked: false, visible: true, clipToVest: false, props: { text: 'Episode', fontFamily: 'Cormorant Garamond', fontSize: 28, fontWeight: '700', fontStyle: 'italic', color: txtOn30, align: 'center', letterSpacing: 1 } },
+        { id: makeId('txt'), name: 'Kalinusu Swash', type: 'text', side: 'back', x: 90, y: 116, w: 380, h: 58, rotation: -6, opacity: 1, locked: false, visible: true, clipToVest: false, props: { text: 'Kalinusu', fontFamily: 'Berkshire Swash', fontSize: 48, fontWeight: '400', fontStyle: 'normal', color: txtOn30, align: 'center', letterSpacing: 0 } },
+        { id: makeId('txt'), name: 'Periode KKN', type: 'text', side: 'back', x: 120, y: 178, w: 320, h: 24, rotation: -6, opacity: 0.9, locked: false, visible: true, clipToVest: false, props: { text: 'KKN UMP PERIODE 2026', fontFamily: 'Plus Jakarta Sans', fontSize: 11, fontWeight: '700', fontStyle: 'normal', color: txtOn30, align: 'center', letterSpacing: 1.5 } }
+      ];
+    } else if (patternId === 'pola_cargo_twotone') {
+      vestOverrides.collarStyle = 'stand_up_full';
+      vestOverrides.silhouette = 'straight';
+      vestOverrides.collarOuterColor = c60;
+      vestOverrides.collarInnerColor = c60;
+      vestOverrides.bindingColor = c30;
+      objs = [
+        { id: makeId('shp'), name: 'Panel Pundak Kanan', type: 'shape', side: 'front', x: 52, y: 36, w: 158, h: 122, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: true, props: { variant: 'shoulder_cap', fillColor: c30, strokeColor: trim, strokeWidth: 0, borderRadius: 0, flipX: false, flipY: false } },
+        { id: makeId('shp'), name: 'Panel Pundak Kiri', type: 'shape', side: 'front', x: 350, y: 36, w: 158, h: 122, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: true, props: { variant: 'shoulder_cap', fillColor: c30, strokeColor: trim, strokeWidth: 0, borderRadius: 0, flipX: true, flipY: false } },
+        { id: makeId('shp'), name: 'Yoke Punggung Two-Tone', type: 'shape', side: 'back', x: 50, y: 36, w: 460, h: 162, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: true, props: { variant: 'rect', fillColor: c30, strokeColor: trim, strokeWidth: 0, borderRadius: 0 } },
+        { id: makeId('pat'), name: 'Storm Flap Punggung', type: 'patch', side: 'back', x: 86, y: 196, w: 388, h: 30, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: true, props: { variant: 'back_vent_flap', fillColor: c60, strokeColor: trim, textColor: trim, label: '' } },
+        { id: makeId('pkt'), name: 'Zip Dada Kanan', type: 'pocket', side: 'front', x: 118, y: 224, w: 122, h: 32, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: true, props: { variant: 'zip_horiz', fillColor: c60, flapColor: c60, strokeColor: trim, accentColor: trim, stitching: true } },
+        { id: makeId('pkt'), name: 'Zip Dada Kiri', type: 'pocket', side: 'front', x: 320, y: 224, w: 122, h: 32, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: true, props: { variant: 'zip_horiz', fillColor: c60, flapColor: c60, strokeColor: trim, accentColor: trim, stitching: true } },
+        { id: makeId('str'), name: 'List Aksen Kanan', type: 'stripe', side: 'front', x: 66, y: 356, w: 176, h: 18, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: true, props: { variant: 'band', color: c30, secondaryColor: c10, strokeColor: trim } },
+        { id: makeId('str'), name: 'List Aksen Kiri', type: 'stripe', side: 'front', x: 318, y: 356, w: 176, h: 18, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: true, props: { variant: 'band', color: c30, secondaryColor: c10, strokeColor: trim } },
+        { id: makeId('pkt'), name: 'Cargo Two-Tone Kanan', type: 'pocket', side: 'front', x: 112, y: 404, w: 134, h: 154, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: true, props: { variant: 'cargo_twotone_snap', fillColor: c60, flapColor: c30, strokeColor: trim, accentColor: c10, stitching: true } },
+        { id: makeId('pkt'), name: 'Cargo Two-Tone Kiri', type: 'pocket', side: 'front', x: 314, y: 404, w: 134, h: 154, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: true, props: { variant: 'cargo_twotone_snap', fillColor: c60, flapColor: c30, strokeColor: trim, accentColor: c10, stitching: true } },
+        { id: makeId('pat'), name: 'Gesper Kanan Atas', type: 'patch', side: 'front', x: 62, y: 454, w: 34, h: 18, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: false, props: { variant: 'side_buckle', fillColor: c30, strokeColor: trim, textColor: '#FFF', label: '' } },
+        { id: makeId('pat'), name: 'Gesper Kanan Bawah', type: 'patch', side: 'front', x: 62, y: 506, w: 34, h: 18, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: false, props: { variant: 'side_buckle', fillColor: c30, strokeColor: trim, textColor: '#FFF', label: '' } },
+        { id: makeId('pat'), name: 'Gesper Kiri Atas', type: 'patch', side: 'front', x: 464, y: 454, w: 34, h: 18, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: false, props: { variant: 'side_buckle', fillColor: c30, strokeColor: trim, textColor: '#FFF', label: '' } },
+        { id: makeId('pat'), name: 'Gesper Kiri Bawah', type: 'patch', side: 'front', x: 464, y: 506, w: 34, h: 18, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: false, props: { variant: 'side_buckle', fillColor: c30, strokeColor: trim, textColor: '#FFF', label: '' } },
+        { id: makeId('img'), name: 'Logo Dada Kiri', type: 'image', side: 'front', x: 356, y: 122, w: 54, h: 54, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: false, props: { category: 'logo_kkn', src: kknLogo, fit: 'contain' } },
+        { id: makeId('pat'), name: 'D-Ring Dada', type: 'patch', side: 'front', x: 371, y: 178, w: 24, h: 28, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: false, props: { variant: 'd_ring', fillColor: '#18181B', strokeColor: '#27272A', textColor: '#FFF', label: '' } },
+        { id: makeId('txt'), name: 'Judul KKN Punggung', type: 'text', side: 'back', x: 110, y: 118, w: 340, h: 48, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: false, props: { text: 'KKN UMP', fontFamily: 'Oswald', fontSize: 38, fontWeight: '700', fontStyle: 'normal', color: txtOn30, align: 'center', letterSpacing: 3 } },
+        { id: makeId('txt'), name: 'Nama Desa Kalinusu', type: 'text', side: 'back', x: 110, y: 242, w: 340, h: 38, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: false, props: { text: 'DESA KALINUSU', fontFamily: 'Plus Jakarta Sans', fontSize: 22, fontWeight: '800', fontStyle: 'normal', color: txtOn60, align: 'center', letterSpacing: 2 } }
+      ];
+    } else if (patternId === 'pola_diagonal_sporty') {
+      vestOverrides.collarStyle = 'high_neck';
+      vestOverrides.silhouette = 'straight';
+      vestOverrides.collarOuterColor = c30;
+      vestOverrides.bindingColor = c10;
+      objs = [
+        { id: makeId('shp'), name: 'Panel Diagonal Depan', type: 'shape', side: 'front', x: 50, y: 36, w: 460, h: 220, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: true, props: { variant: 'diag_left', fillColor: c30, strokeColor: trim, strokeWidth: 0, borderRadius: 0 } },
+        { id: makeId('shp'), name: 'Panel Diagonal Punggung', type: 'shape', side: 'back', x: 50, y: 36, w: 460, h: 215, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: true, props: { variant: 'diag_right', fillColor: c30, strokeColor: trim, strokeWidth: 0, borderRadius: 0 } },
+        { id: makeId('str'), name: 'List Aksen Sporty', type: 'stripe', side: 'front', x: 68, y: 368, w: 424, h: 14, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: true, props: { variant: 'double_line', color: c10, secondaryColor: c30, strokeColor: trim } },
+        { id: makeId('pkt'), name: 'Saku Zip Vertikal Kanan', type: 'pocket', side: 'front', x: 118, y: 218, w: 110, h: 120, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: true, props: { variant: 'zip_vert', fillColor: c30, flapColor: c10, strokeColor: trim, accentColor: c10, stitching: true } },
+        { id: makeId('pkt'), name: 'Saku Zip Vertikal Kiri', type: 'pocket', side: 'front', x: 332, y: 218, w: 110, h: 120, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: true, props: { variant: 'zip_vert', fillColor: c30, flapColor: c10, strokeColor: trim, accentColor: c10, stitching: true } },
+        { id: makeId('pkt'), name: 'Saku Cargo Sporty Kanan', type: 'pocket', side: 'front', x: 112, y: 416, w: 132, h: 148, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: true, props: { variant: 'ref_slit_tab', fillColor: c30, flapColor: c10, strokeColor: trim, accentColor: c10, stitching: true } },
+        { id: makeId('pkt'), name: 'Saku Cargo Sporty Kiri', type: 'pocket', side: 'front', x: 316, y: 416, w: 132, h: 148, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: true, props: { variant: 'ref_slit_tab', fillColor: c30, flapColor: c10, strokeColor: trim, accentColor: c10, stitching: true } },
+        { id: makeId('txt'), name: 'DESA KALINUSU', type: 'text', side: 'back', x: 96, y: 114, w: 368, h: 52, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: false, props: { text: 'KALINUSU', fontFamily: 'Cinzel Decorative', fontSize: 38, fontWeight: '700', fontStyle: 'normal', color: txtOn30, align: 'center', letterSpacing: 2 } },
+        { id: makeId('txt'), name: 'Subjudul Sporty', type: 'text', side: 'back', x: 110, y: 270, w: 340, h: 28, rotation: 0, opacity: 0.9, locked: false, visible: true, clipToVest: false, props: { text: 'KKN UMP • PERIODE 2026', fontFamily: 'Space Grotesk', fontSize: 13, fontWeight: '700', fontStyle: 'normal', color: txtOn60, align: 'center', letterSpacing: 2 } }
+      ];
+    } else if (patternId === 'pola_minimalis_typo') {
+      vestOverrides.collarStyle = 'folded_full';
+      vestOverrides.silhouette = 'straight';
+      vestOverrides.collarOuterColor = c60;
+      vestOverrides.bindingColor = c60;
+      var typoId = isLightHex(c60) ? 'kalinusu_groovy_dark' : 'kalinusu_groovy_light';
+      var typoUri = findTypoUri(typoId);
+      objs = [
+        { id: makeId('pkt'), name: 'Saku Miring Kanan', type: 'pocket', side: 'front', x: 112, y: 428, w: 34, h: 124, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: true, props: { variant: 'slanted_welt_trim', fillColor: c60, flapColor: c30, strokeColor: trim, accentColor: c10, stitching: true } },
+        { id: makeId('pkt'), name: 'Saku Miring Kiri', type: 'pocket', side: 'front', x: 414, y: 428, w: 34, h: 124, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: true, props: { variant: 'slanted_welt_trim', fillColor: c60, flapColor: c30, strokeColor: trim, accentColor: c10, stitching: true } },
+        { id: makeId('img'), name: 'Logo KKN Dada', type: 'image', side: 'front', x: 356, y: 146, w: 62, h: 62, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: false, props: { category: 'logo_kkn', src: kknLogo, fit: 'contain' } },
+        { id: makeId('img'), name: 'Logo UMP Punggung', type: 'image', side: 'back', x: 212, y: 84, w: 58, h: 58, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: false, props: { category: 'logo_univ', src: umpLogo, fit: 'contain' } },
+        { id: makeId('img'), name: 'Logo KKN Punggung', type: 'image', side: 'back', x: 290, y: 84, w: 58, h: 58, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: false, props: { category: 'logo_kkn', src: kknLogo, fit: 'contain' } },
+        typoUri
+          ? { id: makeId('img'), name: 'Tipografi Kalinusu', type: 'image', side: 'back', x: 110, y: 158, w: 340, h: 190, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: false, props: { category: 'typo_preset', src: typoUri, fit: 'contain' } }
+          : { id: makeId('txt'), name: 'Tipografi Kalinusu', type: 'text', side: 'back', x: 100, y: 184, w: 360, h: 64, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: false, props: { text: 'Kalinusu', fontFamily: 'Shrikhand', fontSize: 48, fontWeight: '400', fontStyle: 'normal', color: txtOn60, align: 'center', letterSpacing: 1 } }
+      ];
+    } else {
+      // Default pola_yoke_klasik (60/30/10)
+      vestOverrides.collarStyle = 'v_neck';
+      vestOverrides.silhouette = 'j_curve';
+      objs = [
+        { id: makeId('shp'), name: 'Panel Atas Depan (Yoke)', type: 'shape', side: 'front', x: 50, y: 36, w: 460, h: 170, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: true, props: { variant: 'rect', fillColor: c30, strokeColor: trim, strokeWidth: 0, borderRadius: 0 } },
+        { id: makeId('shp'), name: 'Panel Atas Punggung (Yoke)', type: 'shape', side: 'back', x: 50, y: 36, w: 460, h: 162, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: true, props: { variant: 'rect', fillColor: c30, strokeColor: trim, strokeWidth: 0, borderRadius: 0 } },
+        { id: makeId('str'), name: 'Garis Pembatas Dada', type: 'stripe', side: 'front', x: 68, y: 198, w: 424, h: 14, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: true, props: { variant: 'band', color: c10, secondaryColor: c30, strokeColor: trim } },
+        { id: makeId('str'), name: 'Garis Pembatas Punggung', type: 'stripe', side: 'back', x: 68, y: 192, w: 424, h: 14, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: true, props: { variant: 'band', color: c10, secondaryColor: c30, strokeColor: trim } },
+        { id: makeId('pkt'), name: 'Saku Dada Kanan', type: 'pocket', side: 'front', x: 120, y: 238, w: 118, h: 118, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: true, props: { variant: 'flap_box', fillColor: c30, flapColor: NS.shadeColor ? NS.shadeColor(c30, -6) : c30, strokeColor: trim, accentColor: c10, stitching: true } },
+        { id: makeId('pkt'), name: 'Saku Dada Kiri', type: 'pocket', side: 'front', x: 322, y: 238, w: 118, h: 118, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: true, props: { variant: 'flap_box', fillColor: c30, flapColor: NS.shadeColor ? NS.shadeColor(c30, -6) : c30, strokeColor: trim, accentColor: c10, stitching: true } },
+        { id: makeId('pkt'), name: 'Saku Bawah Kanan', type: 'pocket', side: 'front', x: 112, y: 420, w: 132, h: 150, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: true, props: { variant: 'cargo_3d', fillColor: c30, flapColor: NS.shadeColor ? NS.shadeColor(c30, -6) : c30, strokeColor: trim, accentColor: c10, stitching: true } },
+        { id: makeId('pkt'), name: 'Saku Bawah Kiri', type: 'pocket', side: 'front', x: 316, y: 420, w: 132, h: 150, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: true, props: { variant: 'cargo_3d', fillColor: c30, flapColor: NS.shadeColor ? NS.shadeColor(c30, -6) : c30, strokeColor: trim, accentColor: c10, stitching: true } },
+        { id: makeId('pat'), name: 'Strap Kancing Tengah', type: 'patch', side: 'front', x: 245, y: 294, w: 66, h: 32, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: false, props: { variant: 'snap_strap', fillColor: c30, strokeColor: trim, textColor: trim, label: '' } },
+        { id: makeId('img'), name: 'Logo KKN Dada', type: 'image', side: 'front', x: 356, y: 118, w: 62, h: 62, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: false, props: { category: 'logo_kkn', src: kknLogo, fit: 'contain' } },
+        { id: makeId('img'), name: 'Logo UMP Punggung', type: 'image', side: 'back', x: 248, y: 62, w: 60, h: 60, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: false, props: { category: 'logo_univ', src: umpLogo, fit: 'contain' } },
+        { id: makeId('txt'), name: 'Judul KKN Punggung', type: 'text', side: 'back', x: 120, y: 130, w: 320, h: 38, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: false, props: { text: 'KKN UMP 2026', fontFamily: 'Oswald', fontSize: 28, fontWeight: '700', fontStyle: 'normal', color: txtOn30, align: 'center', letterSpacing: 2.5 } },
+        { id: makeId('txt'), name: 'Desa Kalinusu', type: 'text', side: 'back', x: 100, y: 235, w: 360, h: 60, rotation: 0, opacity: 1, locked: false, visible: true, clipToVest: false, props: { text: 'Desa Kalinusu', fontFamily: 'Berkshire Swash', fontSize: 44, fontWeight: '400', fontStyle: 'normal', color: txtOn60, align: 'center', letterSpacing: 0.5 } }
+      ];
+    }
+
+    state.projectName = pal.name + ' — ' + patternId.replace('pola_', '').replace(/_/g, ' ');
+    state.vest = defaultVestConfig(vestOverrides);
+    state.objects = objs;
+    selectedId = null;
+    pushHistory();
+    notify();
+  }
+
   function exportProjectJson() {
     return JSON.stringify(
       {
@@ -1260,6 +1429,7 @@
     redo: redo,
     loadTemplate: loadTemplate,
     applyColorPalette: applyColorPalette,
+    applyPatternLayout: applyPatternLayout,
     clearAllObjects: clearAllObjects,
     exportProjectJson: exportProjectJson,
     importProjectJson: importProjectJson,

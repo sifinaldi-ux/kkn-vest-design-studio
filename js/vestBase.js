@@ -81,6 +81,21 @@
 
   function getNeckGeometry(collarStyle) {
     switch (collarStyle) {
+      case 'stand_up_full':
+        return {
+          neckDrop: 92,
+          innerPoly: 'M210,32 Q280,22 350,32 L346,72 Q280,98 214,72 Z'
+        };
+      case 'folded_full':
+        return {
+          neckDrop: 120,
+          innerPoly: 'M208,40 Q280,52 352,40 L344,76 L280,126 L216,76 Z'
+        };
+      case 'high_neck':
+        return {
+          neckDrop: 78,
+          innerPoly: 'M212,20 Q280,12 348,20 L346,66 Q280,82 214,66 Z'
+        };
       case 'stand_up':
         return {
           neckDrop: 185,
@@ -112,10 +127,30 @@
 
   function renderCollarXml(vest, side) {
     var outer = vest.collarOuterColor || '#27272A';
+    var inner = vest.collarInnerColor || '#D4D0C8';
+    var bind = vest.bindingColor || outer;
     var outerDark = shadeColor(outer, -28);
     var style = vest.collarStyle || 'v_neck';
 
     if (side === 'back') {
+      if (style === 'stand_up_full' || style === 'high_neck') {
+        var hh = style === 'high_neck' ? 34 : 28;
+        return (
+          '<g class="vest-collar-back">' +
+          '<path d="M204,48 Q280,36 356,48 L350,' + (48 - hh) + ' Q280,' + (38 - hh) + ' 210,' + (48 - hh) + ' Z" fill="' + outer + '" stroke="' + outerDark + '" stroke-width="1.4"/>' +
+          '<path d="M210,' + (48 - hh) + ' Q280,' + (38 - hh) + ' 350,' + (48 - hh) + '" fill="none" stroke="' + bind + '" stroke-width="4" stroke-linecap="round"/>' +
+          '<path d="M208,43 Q280,32 352,43" fill="none" stroke="' + outerDark + '" stroke-width="0.9" stroke-dasharray="3,2.5" opacity="0.6"/>' +
+          '</g>'
+        );
+      }
+      if (style === 'folded_full') {
+        return (
+          '<g class="vest-collar-back">' +
+          '<path d="M200,50 Q280,36 360,50 L350,22 Q280,14 210,22 Z" fill="' + outer + '" stroke="' + outerDark + '" stroke-width="1.4"/>' +
+          '<path d="M204,46 Q280,56 356,46" fill="none" stroke="' + outerDark + '" stroke-width="1.1"/>' +
+          '</g>'
+        );
+      }
       if (style === 'stand_up' || style === 'shanghai') {
         var h = style === 'stand_up' ? 24 : 20;
         return (
@@ -141,6 +176,37 @@
     }
 
     // Front collars
+    if (style === 'stand_up_full' || style === 'high_neck') {
+      var topEdge = style === 'high_neck' ? 14 : 22;
+      var dropY = style === 'high_neck' ? 78 : 92;
+      return (
+        '<g class="vest-collar-front">' +
+        // Inner collar back band
+        '<path d="M214,' + topEdge + ' Q280,' + (topEdge - 8) + ' 346,' + topEdge + ' L344,' + (topEdge + 38) + ' Q280,' + (topEdge + 46) + ' 216,' + (topEdge + 38) + ' Z" fill="' + inner + '" stroke="' + outerDark + '" stroke-width="1.2"/>' +
+        // Left & Right wrap-around stand-up collar walls
+        '<path d="M206,48 L214,' + topEdge + ' Q228,' + (topEdge + 34) + ' 274,' + (dropY - 22) + ' L274,' + dropY + ' Q228,' + (dropY - 6) + ' 200,66 Z" fill="' + outer + '" stroke="' + outerDark + '" stroke-width="1.4"/>' +
+        '<path d="M354,48 L346,' + topEdge + ' Q332,' + (topEdge + 34) + ' 286,' + (dropY - 22) + ' L286,' + dropY + ' Q332,' + (dropY - 6) + ' 360,66 Z" fill="' + outer + '" stroke="' + outerDark + '" stroke-width="1.4"/>' +
+        // Contrast top piping trim like Vest_Creame_2_Cargo_TwoTone
+        '<path d="M214,' + topEdge + ' Q280,' + (topEdge - 8) + ' 346,' + topEdge + '" fill="none" stroke="' + bind + '" stroke-width="4" stroke-linecap="round"/>' +
+        '<path d="M214,' + topEdge + ' Q228,' + (topEdge + 34) + ' 274,' + (dropY - 22) + '" fill="none" stroke="' + bind + '" stroke-width="3.2" stroke-linecap="round"/>' +
+        '<path d="M346,' + topEdge + ' Q332,' + (topEdge + 34) + ' 286,' + (dropY - 22) + '" fill="none" stroke="' + bind + '" stroke-width="3.2" stroke-linecap="round"/>' +
+        '</g>'
+      );
+    }
+
+    if (style === 'folded_full') {
+      return (
+        '<g class="vest-collar-front">' +
+        // Inner collar neckband
+        '<path d="M212,42 L222,22 Q280,30 338,22 L348,42 Q280,54 212,42 Z" fill="' + shadeColor(outer, -10) + '" stroke="' + outerDark + '" stroke-width="1.2"/>' +
+        // Realistic pointed folded shirt collar flaps (like Maroon2_5_Folded_Collar.png)
+        '<path d="M214,24 L190,104 L244,122 L274,112 L224,30 Z" fill="' + outer + '" stroke="' + outerDark + '" stroke-width="1.4" stroke-linejoin="round"/>' +
+        '<path d="M346,24 L370,104 L316,122 L286,112 L336,30 Z" fill="' + outer + '" stroke="' + outerDark + '" stroke-width="1.4" stroke-linejoin="round"/>' +
+        '<path d="M212,34 L195,99 L242,116" fill="none" stroke="' + outerDark + '" stroke-width="0.8" stroke-dasharray="3,2" opacity="0.5"/>' +
+        '<path d="M348,34 L365,99 L318,116" fill="none" stroke="' + outerDark + '" stroke-width="0.8" stroke-dasharray="3,2" opacity="0.5"/>' +
+        '</g>'
+      );
+    }
     if (style === 'stand_up') {
       return (
         '<g class="vest-collar-front">' +
@@ -193,7 +259,7 @@
   }
 
   function renderClosureXml(vest, neckDrop) {
-    var topY = Math.max(128, neckDrop - 4);
+    var topY = Math.max(76, neckDrop - 4);
     var botY = 594;
     var zipCol = vest.zipperColor || '#18181B';
     var pullCol = vest.zipperPullColor || '#71717A';

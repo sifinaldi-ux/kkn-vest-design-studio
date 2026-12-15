@@ -7,7 +7,8 @@
   var activeRightTab = 'props'; // 'props' | 'layers'
   var activePaletteCategory = 'all';
   var swapPaletteColors = false;
-  var activePaletteId = 'maroon_cream_klasik';
+  var activePaletteId = '19_ivy_league';
+  var activePatternId = 'pola_yoke_klasik';
   var customUploads = []; // Session custom uploaded images { name, src, category }
   var pendingUploadCategory = 'image_extra';
   var canvasEngine = null;
@@ -162,6 +163,7 @@
     } else if (activeLeftTab === 'palettes') {
       var cats = NS.PALETTE_CATEGORIES || [];
       var pals = NS.COLOR_PALETTES || [];
+      var pats = NS.PATTERN_LAYOUTS || [];
       var catChips = cats.map(function (c) {
         return (
           '<button type="button" class="filter-chip' + (activePaletteCategory === c.id ? ' active' : '') + '" data-pal-cat="' + esc(c.id) + '">' +
@@ -171,8 +173,19 @@
       }).join('');
 
       var filtered = pals.filter(function (p) {
-        return activePaletteCategory === 'all' || p.category === activePaletteCategory;
+        if (activePaletteCategory === 'all') return true;
+        if (activePaletteCategory === 'top5') return !!p.top5;
+        return p.category === activePaletteCategory;
       });
+
+      var patternBtns = pats.map(function (pt) {
+        return (
+          '<button type="button" class="tpl-card' + (activePatternId === pt.id ? ' active-pat' : '') + '" data-apply-pattern="' + esc(pt.id) + '">' +
+          '<strong>' + esc(pt.name) + '</strong>' +
+          '<span>' + esc(pt.desc) + '</span>' +
+          '</button>'
+        );
+      }).join('');
 
       var palCards = filtered.map(function (p) {
         var c1 = swapPaletteColors ? p.secondary : p.base;
@@ -180,12 +193,13 @@
         return (
           '<button type="button" class="palette-card' + (activePaletteId === p.id ? ' active' : '') + '" data-apply-palette="' + esc(p.id) + '">' +
           '<div class="palette-swatches">' +
-          '<span style="background:' + c1 + ';" title="Utama: ' + c1 + '"></span>' +
-          '<span style="background:' + c2 + ';" title="Sekunder: ' + c2 + '"></span>' +
-          '<span style="background:' + p.accent + ';" title="Aksen: ' + p.accent + '"></span>' +
+          '<span style="background:' + c1 + ';" title="60% Utama: ' + c1 + '"></span>' +
+          '<span style="background:' + c2 + ';" title="30% Panel: ' + c2 + '"></span>' +
+          '<span style="background:' + p.accent + ';" title="10% Aksen: ' + p.accent + '"></span>' +
           '<span style="background:' + p.trim + ';" title="List/Border: ' + p.trim + '"></span>' +
           '</div>' +
-          '<div class="palette-name">' + esc(p.name) + '</div>' +
+          '<div class="palette-name">' + esc((p.num ? p.num + '. ' : '') + p.name) + (p.top5 ? ' <span class="top5-badge">TOP 5</span>' : '') + '</div>' +
+          '<div class="palette-hex-row">' + esc(c1) + ' • ' + esc(c2) + ' • ' + esc(p.accent) + '</div>' +
           '<div class="palette-vibe">' + esc(p.vibe) + '</div>' +
           '</button>'
         );
@@ -193,9 +207,13 @@
 
       drawer.innerHTML =
         '<div class="panel-section">' +
-        '<h3 class="panel-title">Rekomendasi 20 Palet Warna KKN</h3>' +
+        '<h3 class="panel-title">1 Palet → Pilih Pola Vest (6 Pola)</h3>' +
+        '<div class="tpl-list">' + patternBtns + '</div>' +
+        '</div>' +
+        '<div class="panel-section">' +
+        '<h3 class="panel-title">30+ Palet Warna KKN (Aturan 60/30/10)</h3>' +
         '<div class="sub-box">' +
-        '<label class="toggle-row"><input type="checkbox" id="chk-swap-palette"' + (swapPaletteColors ? ' checked' : '') + '/> <span>Tukar Warna Utama ↔ Sekunder</span></label>' +
+        '<label class="toggle-row"><input type="checkbox" id="chk-swap-palette"' + (swapPaletteColors ? ' checked' : '') + '/> <span>Tukar Warna Utama (60%) ↔ Panel (30%)</span></label>' +
         '</div>' +
         '<div class="palette-filter-row">' + catChips + '</div>' +
         '<div class="palette-list">' + palCards + '</div>' +
@@ -316,10 +334,20 @@
         '<div class="preset-logo-grid">' + presetsHtml + '</div>' +
         '</div>';
     } else if (activeLeftTab === 'text') {
-      var fontSamples = NS.FONT_OPTIONS.slice(0, 6).map(function (f) {
+      var typoCards = (NS.TYPO_PRESETS || []).map(function (tp) {
+        var isLight = tp.id.indexOf('_light') !== -1;
+        return (
+          '<button type="button" class="preset-logo-card' + (isLight ? ' dark-preview' : '') + '" data-typo-preset="' + esc(tp.id) + '" title="' + esc(tp.name) + '">' +
+          '<img src="' + tp.dataUri + '" alt="' + esc(tp.name) + '" style="width:100%;height:54px;object-fit:contain;"/>' +
+          '<span>' + esc(tp.name) + '</span>' +
+          '</button>'
+        );
+      }).join('');
+
+      var fontSamples = NS.FONT_OPTIONS.slice(5, 13).map(function (f) {
         return (
           '<button type="button" class="font-preview-card" data-add-font="' + esc(f.id) + '">' +
-          '<span class="fp-sample" style="font-family:' + f.stack + ';">Tanahbaya</span>' +
+          '<span class="fp-sample" style="font-family:' + f.stack + ';">Kalinusu</span>' +
           '<span class="fp-meta">' + esc(f.label) + '</span>' +
           '</button>'
         );
@@ -327,18 +355,23 @@
 
       drawer.innerHTML =
         '<div class="panel-section">' +
-        '<h3 class="panel-title">Tambah Teks Cepat KKN</h3>' +
+        '<h3 class="panel-title">Karya Tipografi "Desa Kalinusu" (Siap Tempel)</h3>' +
+        '<div class="preset-logo-grid">' + typoCards + '</div>' +
+        '</div>' +
+        '<div class="panel-section">' +
+        '<h3 class="panel-title">Tambah Teks Cepat (Bisa Diedit & Curve)</h3>' +
         '<div class="text-preset-stack">' +
         '<button type="button" class="btn-primary-full" data-add-text-preset="free">+ Tambah Teks Bebas</button>' +
-        '<button type="button" class="text-preset-btn" data-add-text-preset="kkn"><strong>Judul KKN</strong><span>KKN TEMATIK 2026</span></button>' +
-        '<button type="button" class="text-preset-btn" data-add-text-preset="desa"><strong>Nama Desa (Latin Bulat)</strong><span>Desa Tanahbaya</span></button>' +
+        '<button type="button" class="text-preset-btn" data-add-text-preset="desa"><strong>Desa Kalinusu (Swash Elegan)</strong><span>Desa Kalinusu</span></button>' +
+        '<button type="button" class="text-preset-btn" data-add-text-preset="kalinusu_art"><strong>DESA KALINUSU (Art Nouveau)</strong><span>DESA KALINUSU</span></button>' +
+        '<button type="button" class="text-preset-btn" data-add-text-preset="kalinusu_groovy"><strong>Kalinusu (Groovy Retro)</strong><span>Kalinusu</span></button>' +
+        '<button type="button" class="text-preset-btn" data-add-text-preset="kkn"><strong>Judul KKN</strong><span>KKN UMP 2026</span></button>' +
         '<button type="button" class="text-preset-btn" data-add-text-preset="univ"><strong>Nama Universitas</strong><span>UNIVERSITAS MUHAMMADIYAH PURWOKERTO</span></button>' +
-        '<button type="button" class="text-preset-btn" data-add-text-preset="tahun"><strong>Tahun & Lokasi</strong><span>PEMALANG • 2026</span></button>' +
         '<button type="button" class="text-preset-btn" data-add-text-preset="anggota"><strong>Nama & Jabatan Anggota</strong><span>BUDI SANTOSO\nTIM INFORMATIKA</span></button>' +
         '</div>' +
         '</div>' +
         '<div class="panel-section">' +
-        '<h3 class="panel-title">Inspirasi Gaya Font (Klik untuk Pakai)</h3>' +
+        '<h3 class="panel-title">Inspirasi Font Referensi (Klik untuk Pakai)</h3>' +
         '<div class="font-preview-list">' + fontSamples + '</div>' +
         '</div>';
     }
@@ -902,6 +935,15 @@
         return;
       }
 
+      var patLayoutBtn = e.target.closest('[data-apply-pattern]');
+      if (patLayoutBtn) {
+        activePatternId = patLayoutBtn.getAttribute('data-apply-pattern');
+        var curPal = (NS.COLOR_PALETTES || []).filter(function (x) { return x.id === activePaletteId; })[0] || (NS.COLOR_PALETTES && NS.COLOR_PALETTES[0]);
+        Store.applyPatternLayout(activePatternId, curPal, swapPaletteColors);
+        showToast('Pola diterapkan dengan palet "' + (curPal ? curPal.name : '') + '"!');
+        return;
+      }
+
       var palCard = e.target.closest('[data-apply-palette]');
       if (palCard) {
         var pid = palCard.getAttribute('data-apply-palette');
@@ -909,7 +951,31 @@
         if (foundPal) {
           activePaletteId = foundPal.id;
           Store.applyColorPalette(foundPal, swapPaletteColors);
-          showToast('Palet "' + foundPal.name + '" diterapkan!');
+          showToast('Palet "' + foundPal.name + '" (60/30/10) diterapkan!');
+        }
+        return;
+      }
+
+      // Add Typo Preset Artwork (Desa Kalinusu)
+      var typoBtn = e.target.closest('[data-typo-preset]');
+      if (typoBtn) {
+        var tpid = typoBtn.getAttribute('data-typo-preset');
+        var tpObj = (NS.TYPO_PRESETS || []).filter(function (x) { return x.id === tpid; })[0];
+        if (tpObj) {
+          var targetW = 320;
+          var targetH = tpObj.w ? Math.round((tpObj.h / tpObj.w) * targetW) : 140;
+          Store.addObject({
+            name: tpObj.name,
+            type: 'image',
+            side: Store.getState().viewMode === 'front' ? 'front' : 'back',
+            x: Math.round(280 - targetW / 2),
+            y: 165,
+            w: targetW,
+            h: Math.max(60, Math.min(260, targetH)),
+            clipToVest: false,
+            props: { category: 'typo_preset', src: tpObj.dataUri, fit: 'contain' }
+          });
+          showToast('Tipografi "' + tpObj.name + '" ditambahkan ke punggung!');
         }
         return;
       }
@@ -1076,10 +1142,12 @@
         var side = activeSideForInsert();
         var specs = {
           free: { name: 'Teks Bebas', text: 'Teks Kustom', font: 'Plus Jakarta Sans', size: 22, weight: '700', col: '#18181B', w: 220, h: 36, y: 260 },
-          kkn: { name: 'Judul KKN', text: 'KKN TEMATIK 2026', font: 'Oswald', size: 28, weight: '700', col: '#18181B', w: 300, h: 42, y: 120 },
-          desa: { name: 'Nama Desa (Latin)', text: 'Desa Tanahbaya', font: 'Oleo Script', size: 40, weight: '400', col: '#FFFFFF', w: 320, h: 58, y: 230 },
+          kkn: { name: 'Judul KKN', text: 'KKN UMP 2026', font: 'Oswald', size: 28, weight: '700', col: '#18181B', w: 300, h: 42, y: 120 },
+          desa: { name: 'Desa Kalinusu (Swash)', text: 'Desa Kalinusu', font: 'Berkshire Swash', size: 42, weight: '400', col: '#FFFFFF', w: 340, h: 60, y: 230 },
+          kalinusu_art: { name: 'DESA KALINUSU (Art Nouveau)', text: 'DESA KALINUSU', font: 'Cinzel Decorative', size: 32, weight: '700', col: '#FFFFFF', w: 360, h: 54, y: 170 },
+          kalinusu_groovy: { name: 'Kalinusu (Groovy Retro)', text: 'Kalinusu', font: 'Shrikhand', size: 46, weight: '400', col: '#FFFFFF', w: 320, h: 64, y: 220 },
           univ: { name: 'Nama Universitas', text: 'UNIVERSITAS MUHAMMADIYAH PURWOKERTO', font: 'Plus Jakarta Sans', size: 12, weight: '700', col: '#FFFFFF', w: 340, h: 30, y: 175 },
-          tahun: { name: 'Tahun & Lokasi', text: 'PEMALANG • 2026', font: 'Oswald', size: 16, weight: '600', col: '#EFE6D5', w: 260, h: 30, y: 310 },
+          tahun: { name: 'Tahun & Lokasi', text: 'DESA KALINUSU • 2026', font: 'Oswald', size: 16, weight: '600', col: '#EFE6D5', w: 260, h: 30, y: 310 },
           anggota: { name: 'Nama & Jabatan', text: 'BUDI SANTOSO\nTIM INFORMATIKA', font: 'Plus Jakarta Sans', size: 14, weight: '700', col: '#FFFFFF', w: 180, h: 44, y: 140 }
         };
         var sp = specs[kind] || specs.free;

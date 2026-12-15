@@ -1170,9 +1170,37 @@ textarea {
   transition: 0.12s;
 }
 
-.tpl-card:hover {
+.tpl-card:hover,
+.tpl-card.active-pat {
   border-color: var(--accent);
   background: var(--accent-soft);
+}
+
+.top5-badge {
+  display: inline-block;
+  font-size: 9px;
+  font-weight: 800;
+  background: #fef3c7;
+  color: #b45309;
+  padding: 1px 5px;
+  border-radius: 4px;
+  vertical-align: middle;
+  margin-left: 4px;
+}
+
+.palette-hex-row {
+  font-size: 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--text-muted);
+}
+
+.preset-logo-card.dark-preview {
+  background: #18181b;
+  border-color: #27272a;
+}
+
+.preset-logo-card.dark-preview span {
+  color: #e4e4e7;
 }
 
 .tpl-card strong {
