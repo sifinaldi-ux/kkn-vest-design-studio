@@ -1,0 +1,6 @@
+# Abaikan file helper lokal agar tidak ikut di-deploy ke Vercel
+auto-sync.ps1
+Mulai_Auto_Sync_Vercel.bat
+*.log
+.DS_Store
+Thumbs.db
