@@ -656,6 +656,53 @@
     if (zoomLbl && canvasEngine) {
       zoomLbl.textContent = Math.round(canvasEngine.zoom * 100) + '%';
     }
+
+    var cmpBadge = $('#cmp-count-badge');
+    if (cmpBadge) {
+      cmpBadge.textContent = String((Store.getCompareList() || []).length);
+    }
+    var cmpModal = $('#compare-modal');
+    if (cmpModal && cmpModal.classList.contains('open')) {
+      renderCompareBoard();
+    }
+  }
+
+  function renderCompareBoard() {
+    var stage = $('#compare-board-stage');
+    if (!stage) return;
+    var items = Store.getCompareList() || [];
+    var layout = ($('#cmp-layout') && $('#cmp-layout').value) || 'row';
+    var view = ($('#cmp-view') && $('#cmp-view').value) || 'dual';
+
+    if (!items.length) {
+      stage.innerHTML =
+        '<div class="compare-empty">' +
+        '<h4>Kanvas Pembanding Masih Kosong</h4>' +
+        '<p>Selesaikan desain pertama di kanvas utama, klik <strong>+ Pembanding</strong>, lalu lanjut buat desain kedua, ketiga, dst. Semua opsi akan tampil berjejer di sini dan bisa diexport sekaligus.</p>' +
+        '<button type="button" class="tb-btn primary" data-cmp-empty-add="1">+ Masukkan Desain Saat Ini Sebagai Opsi 1</button>' +
+        '</div>';
+      return;
+    }
+
+    var cardsHtml = items.map(function (item, idx) {
+      var previewSvg = NS.Exporter.buildExportSvg(item.snapshot, { view: view, transparent: false })
+        .replace(/^<\?xml[^>]+\?>\s*/i, '');
+      return (
+        '<div class="compare-card" data-cmp-id="' + esc(item.id) + '">' +
+        '<div class="compare-card-head">' +
+        '<span class="compare-num">' + (idx + 1) + '</span>' +
+        '<input type="text" class="compare-name-inp" data-cmp-rename="' + esc(item.id) + '" value="' + esc(item.label) + '"/>' +
+        '<button type="button" class="mini-btn" data-cmp-load="' + esc(item.id) + '" title="Muat kembali ke kanvas utama untuk diedit">✎ Edit</button>' +
+        '<button type="button" class="mini-btn" data-cmp-move="left" data-cmp-target="' + esc(item.id) + '" title="Geser ke kiri">←</button>' +
+        '<button type="button" class="mini-btn" data-cmp-move="right" data-cmp-target="' + esc(item.id) + '" title="Geser ke kanan">→</button>' +
+        '<button type="button" class="mini-btn" data-cmp-del="' + esc(item.id) + '" title="Hapus dari Pembanding" style="color:#dc2626;">✕</button>' +
+        '</div>' +
+        '<div class="compare-card-preview">' + previewSvg + '</div>' +
+        '</div>'
+      );
+    }).join('');
+
+    stage.innerHTML = '<div class="compare-grid layout-' + esc(layout) + '">' + cardsHtml + '</div>';
   }
 
   function fullRender() {
@@ -839,6 +886,99 @@
     $('#btn-do-export-json').addEventListener('click', function () {
       var fname = NS.Exporter.exportProjectFile(Store.getState());
       showToast('Proyek tersimpan: ' + fname);
+    });
+
+    // Compare Board (Kanvas Pembanding)
+    var cmpModal = $('#compare-modal');
+    $('#btn-add-compare').addEventListener('click', function () {
+      var added = Store.addToCompare();
+      showToast('Tersimpan ke Pembanding: ' + added.label);
+    });
+    $('#btn-open-compare').addEventListener('click', function () {
+      cmpModal.classList.add('open');
+      renderCompareBoard();
+    });
+    $('#btn-close-compare').addEventListener('click', function () {
+      cmpModal.classList.remove('open');
+    });
+    cmpModal.addEventListener('click', function (e) {
+      if (e.target === cmpModal) cmpModal.classList.remove('open');
+    });
+    $('#cmp-layout').addEventListener('change', renderCompareBoard);
+    $('#cmp-view').addEventListener('change', renderCompareBoard);
+    $('#btn-cmp-add-now').addEventListener('click', function () {
+      var added = Store.addToCompare();
+      renderCompareBoard();
+      showToast('Ditambahkan: ' + added.label);
+    });
+    $('#btn-cmp-clear').addEventListener('click', function () {
+      Store.clearCompareList();
+      renderCompareBoard();
+      showToast('Daftar pembanding dikosongkan.');
+    });
+    $('#btn-cmp-export-png').addEventListener('click', function () {
+      var items = Store.getCompareList();
+      if (!items.length) {
+        showToast('Tambahkan minimal 1 desain ke Pembanding terlebih dahulu.', true);
+        return;
+      }
+      var opts = {
+        title: $('#cmp-board-title').value,
+        layout: $('#cmp-layout').value,
+        view: $('#cmp-view').value,
+        transparent: $('#cmp-bg').value === 'transparent',
+        scale: 1.6
+      };
+      NS.Exporter.exportComparePng(items, opts, function (err, info) {
+        if (err) showToast('Gagal export PNG pembanding: ' + err.message, true);
+        else showToast('Semua ' + items.length + ' desain diunduh (' + info.width + '×' + info.height + 'px)!');
+      });
+    });
+    $('#btn-cmp-export-svg').addEventListener('click', function () {
+      var items = Store.getCompareList();
+      if (!items.length) {
+        showToast('Tambahkan minimal 1 desain ke Pembanding terlebih dahulu.', true);
+        return;
+      }
+      NS.Exporter.exportCompareSvg(items, {
+        title: $('#cmp-board-title').value,
+        layout: $('#cmp-layout').value,
+        view: $('#cmp-view').value,
+        transparent: $('#cmp-bg').value === 'transparent'
+      });
+      showToast('File SVG gabungan (' + items.length + ' desain) berhasil diunduh!');
+    });
+
+    var cmpStage = $('#compare-board-stage');
+    cmpStage.addEventListener('click', function (e) {
+      if (e.target.closest('[data-cmp-empty-add]')) {
+        Store.addToCompare();
+        renderCompareBoard();
+        return;
+      }
+      var loadBtn = e.target.closest('[data-cmp-load]');
+      if (loadBtn) {
+        Store.loadFromCompare(loadBtn.getAttribute('data-cmp-load'));
+        cmpModal.classList.remove('open');
+        showToast('Desain dimuat ke kanvas utama untuk diedit.');
+        return;
+      }
+      var delBtn = e.target.closest('[data-cmp-del]');
+      if (delBtn) {
+        Store.removeFromCompare(delBtn.getAttribute('data-cmp-del'));
+        renderCompareBoard();
+        return;
+      }
+      var mvBtn = e.target.closest('[data-cmp-move]');
+      if (mvBtn) {
+        Store.moveCompareItem(mvBtn.getAttribute('data-cmp-target'), mvBtn.getAttribute('data-cmp-move'));
+        renderCompareBoard();
+      }
+    });
+    cmpStage.addEventListener('change', function (e) {
+      if (e.target.hasAttribute('data-cmp-rename')) {
+        Store.renameCompareItem(e.target.getAttribute('data-cmp-rename'), e.target.value.trim());
+      }
     });
 
     // Responsive Drawer Toggle for Tablet

@@ -34,9 +34,12 @@
       </div>
 
       <div class="topbar-right">
-        <button type="button" class="tb-btn" id="btn-tpl-blank" title="Mulai dari template kosong (base + 4 saku bersih)">Template Kosong</button>
-        <button type="button" class="tb-btn" id="btn-tpl-sample" title="Muat contoh desain vest KKN lengkap">Contoh Desain</button>
+        <button type="button" class="tb-btn" id="btn-tpl-blank" title="Mulai dari template kosong (base + 4 saku bersih)">Kosong</button>
+        <button type="button" class="tb-btn" id="btn-tpl-sample" title="Muat contoh desain vest KKN lengkap">Contoh</button>
         <button type="button" class="tb-btn" id="btn-tpl-clean" title="Reset total jadi vest polos tanpa elemen">Polos</button>
+        <div class="divider-v"></div>
+        <button type="button" class="tb-btn" id="btn-add-compare" title="Simpan desain saat ini ke Kanvas Pembanding">+ Pembanding</button>
+        <button type="button" class="tb-btn" id="btn-open-compare" title="Buka Kanvas Pembanding & Export Semua Desain">⊞ Bandingkan (<span id="cmp-count-badge">0</span>)</button>
         <div class="divider-v"></div>
         <button type="button" class="tb-btn" id="btn-open-json" title="Buka file proyek .json">Buka</button>
         <button type="button" class="tb-btn" id="btn-save-json" title="Simpan proyek untuk diedit ulang nanti">Simpan</button>
@@ -153,6 +156,42 @@
           <button type="button" class="btn-outline-full" id="btn-do-export-json">💾 Simpan Proyek (.kknvest.json)</button>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- COMPARE BOARD MODAL (KANVAS PEMBANDING MULTI-DESAIN) -->
+  <div class="modal-backdrop" id="compare-modal" role="dialog" aria-modal="true" aria-labelledby="cmp-modal-title">
+    <div class="compare-modal-card">
+      <div class="compare-modal-head">
+        <div>
+          <h3 id="cmp-modal-title">⊞ Kanvas Pembanding Desain Vest</h3>
+          <span class="compare-sub">Kumpulkan beberapa opsi desain vest (Desain 1, 2, 3, dst.), bandingkan berjejer, lalu ekspor semuanya sekaligus dalam 1 file.</span>
+        </div>
+        <button type="button" class="mini-btn" id="btn-close-compare">✕ Tutup</button>
+      </div>
+      <div class="compare-toolbar">
+        <input type="text" id="cmp-board-title" class="text-input cmp-title-inp" value="OPSI DESAIN VEST KKN DESA KALINUSU" placeholder="Judul Papan Pembanding..."/>
+        <select id="cmp-layout" class="select-input cmp-sel">
+          <option value="row">Berjejer Horizontal (1 Baris)</option>
+          <option value="grid2">Grid 2 Kolom</option>
+          <option value="grid3">Grid 3 Kolom</option>
+          <option value="col">Susun Vertikal (1 Kolom)</option>
+        </select>
+        <select id="cmp-view" class="select-input cmp-sel">
+          <option value="dual">Depan & Belakang</option>
+          <option value="front">Hanya Depan</option>
+          <option value="back">Hanya Belakang</option>
+        </select>
+        <select id="cmp-bg" class="select-input cmp-sel">
+          <option value="white">Background Putih</option>
+          <option value="transparent">Transparan</option>
+        </select>
+        <button type="button" class="tb-btn" id="btn-cmp-add-now">+ Masukkan Desain Aktif</button>
+        <button type="button" class="tb-btn primary" id="btn-cmp-export-png">⬇ Export Semua PNG</button>
+        <button type="button" class="tb-btn" id="btn-cmp-export-svg">📐 Export Semua SVG</button>
+        <button type="button" class="tb-btn" id="btn-cmp-clear" style="color:#dc2626;border-color:#fecaca;">🗑 Kosongkan</button>
+      </div>
+      <div class="compare-board-stage" id="compare-board-stage"></div>
     </div>
   </div>
 
