@@ -344,8 +344,9 @@
         '</div>';
     } else if (activeLeftTab === 'uploads') {
       var presetsHtml = (NS.LOGO_PRESETS || []).map(function (pr) {
+        var isDarkPrev = !!(pr.darkPreview || pr.id.indexOf('putih') !== -1);
         return (
-          '<button type="button" class="preset-logo-card" data-preset-logo="' + esc(pr.id) + '" title="' + esc(pr.name) + '">' +
+          '<button type="button" class="preset-logo-card' + (isDarkPrev ? ' dark-preview' : '') + '" data-preset-logo="' + esc(pr.id) + '" title="' + esc(pr.name) + '">' +
           '<img src="' + pr.dataUri + '" alt="' + esc(pr.name) + '"/>' +
           '<span>' + esc(pr.name) + '</span>' +
           '</button>'
