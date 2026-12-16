@@ -6,6 +6,7 @@
   var activeLeftTab = 'vest'; // 'vest' | 'palettes' | 'shapes' | 'components' | 'uploads' | 'text'
   var activeRightTab = 'props'; // 'props' | 'layers'
   var activePaletteCategory = 'all';
+  var activeCalligFilter = 'all';
   var swapPaletteColors = false;
   var activePaletteId = '19_ivy_league';
   var activePatternId = 'pola_yoke_klasik';
@@ -403,11 +404,21 @@
         );
       }).join('');
 
-      var calligTCards = (NS.CALLIGRAPHY_T_PRESETS || []).map(function (ct) {
+      var allCallig = NS.CALLIGRAPHY_LETTERS || NS.CALLIGRAPHY_T_PRESETS || [];
+      var filteredCallig = activeCalligFilter === 'all'
+        ? allCallig
+        : allCallig.filter(function (c) { return c.letter === activeCalligFilter; });
+
+      var calligFilterBtns = ['all', 'T', 'a', 'n', 'b', 'y'].map(function (ch) {
+        var lbl = ch === 'all' ? 'Semua (' + allCallig.length + ')' : ch;
+        return '<button type="button" class="cat-pill' + (activeCalligFilter === ch ? ' active' : '') + '" data-callig-filter="' + ch + '">' + lbl + '</button>';
+      }).join('');
+
+      var calligTCards = filteredCallig.map(function (ct) {
         var previewSvg =
-          '<svg viewBox="0 0 160 160" style="width:100%;height:58px;display:block;">' +
+          '<svg viewBox="0 0 160 160" style="width:100%;height:56px;display:block;">' +
           '<path d="' + ct.d + '" fill="none" stroke="#18181B" stroke-width="' + (ct.defaultThickness || 5) + '" stroke-linecap="round" stroke-linejoin="round"/>' +
-          (ct.stemD ? '<path d="' + ct.stemD + '" fill="none" stroke="#18181B" stroke-width="' + ((ct.defaultThickness || 5) * 1.38).toFixed(1) + '" stroke-linecap="round" stroke-linejoin="round"/>' : '') +
+          (ct.stemD ? '<path d="' + ct.stemD + '" fill="none" stroke="#18181B" stroke-width="' + ((ct.defaultThickness || 5) * 1.35).toFixed(1) + '" stroke-linecap="round" stroke-linejoin="round"/>' : '') +
           '</svg>';
         return (
           '<button type="button" class="preset-logo-card" data-add-callig-t="' + esc(ct.variant) + '" title="' + esc(ct.desc) + '">' +
@@ -419,8 +430,9 @@
 
       drawer.innerHTML =
         '<div class="panel-section">' +
-        '<h3 class="panel-title">Huruf Inisial "T" Kaligrafi (Dari Sketsa)</h3>' +
-        '<div class="info-banner" style="margin-bottom:8px;">Klik huruf <strong>T</strong> di bawah untuk dipasang di vest (bebas geser, perbesar, putar, ganti warna & ketebalan garis).</div>' +
+        '<h3 class="panel-title">Huruf Kaligrafi Sketsa (T, a, n, b, y)</h3>' +
+        '<div class="info-banner" style="margin-bottom:8px;">Klik huruf di bawah untuk ditempel ke vest — bebas disusun jadi <strong>Tanahbaya</strong>, digeser, diubah ukuran, putar, warna, & ketebalan garis.</div>' +
+        '<div class="cat-filter-row" style="margin-bottom:8px;">' + calligFilterBtns + '</div>' +
         '<div class="preset-logo-grid">' + calligTCards + '</div>' +
         '</div>' +
         '<div class="panel-section">' +
@@ -1448,11 +1460,19 @@
         return;
       }
 
-      // Calligraphic "T" Initials from User Sketches
+      // Calligraphic Letter Filter Pill (Semua, T, a, n, b, y)
+      var cfBtn = e.target.closest('[data-callig-filter]');
+      if (cfBtn) {
+        activeCalligFilter = cfBtn.getAttribute('data-callig-filter') || 'all';
+        renderLeftDrawer();
+        return;
+      }
+
+      // Calligraphic Letters from User Sketches (T, a, n, b, y)
       var ctBtn = e.target.closest('[data-add-callig-t]');
       if (ctBtn) {
         var ctVar = ctBtn.getAttribute('data-add-callig-t');
-        var ctFound = (NS.CALLIGRAPHY_T_PRESETS || []).filter(function (x) { return x.variant === ctVar; })[0];
+        var ctFound = (NS.CALLIGRAPHY_LETTERS || NS.CALLIGRAPHY_T_PRESETS || []).filter(function (x) { return x.variant === ctVar; })[0];
         if (ctFound) {
           var stVest = Store.getState().vest || {};
           var bodyHex = (stVest.bodyColor || '#5C1622').replace('#', '');

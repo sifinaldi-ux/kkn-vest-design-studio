@@ -442,9 +442,9 @@
     } else if (v === 'shoulder_cap') {
       var dCap = 'M0,0 L' + w + ',0 L' + w + ',' + (h * 0.45) + ' Q' + (w * 0.55) + ',' + (h * 0.72) + ' 0,' + h + ' Z';
       body = '<path d="' + dCap + '" fill="' + fill + '"' + stAttr + '/>';
-    } else if (v.indexOf('callig_t_') === 0) {
+    } else if (v.indexOf('callig_') === 0) {
       var ctSpec = null;
-      var ctList = NS.CALLIGRAPHY_T_PRESETS || [];
+      var ctList = NS.CALLIGRAPHY_LETTERS || NS.CALLIGRAPHY_T_PRESETS || [];
       for (var ci = 0; ci < ctList.length; ci++) {
         if (ctList[ci].variant === v) {
           ctSpec = ctList[ci];
@@ -455,7 +455,7 @@
         var ctScaleX = (w / 160).toFixed(4);
         var ctScaleY = (h / 160).toFixed(4);
         var baseW = sw > 0 ? Math.max(2.2, sw * 1.9) : (ctSpec.defaultThickness || 5.2);
-        var accentW = (baseW * 1.38).toFixed(2);
+        var accentW = (baseW * 1.35).toFixed(2);
         var mainPath =
           '<path d="' + ctSpec.d + '" fill="none" stroke="' + fill + '" stroke-width="' + baseW.toFixed(2) +
           '" stroke-linecap="round" stroke-linejoin="round"/>';
@@ -605,11 +605,13 @@
     ]
   };
 
-  NS.CALLIGRAPHY_T_PRESETS = [
+  NS.CALLIGRAPHY_LETTERS = [
+    // === HURUF T (5 variasi dari sketsa) ===
     {
+      letter: 'T',
       variant: 'callig_t_swash_top',
-      label: 'T Kaligrafi 1: Swash Gelombang',
-      desc: 'Sketsa 1 (Atas) • Garis atas bergelombang panjang & ekor bawah',
+      label: 'T 1: Swash Gelombang',
+      desc: 'Sketsa T (Atas) • Garis atas bergelombang panjang & ekor bawah',
       defaultThickness: 4.8,
       w: 112,
       h: 112,
@@ -617,9 +619,10 @@
       stemD: 'M 58,54 C 50,86 50,122 64,138 C 72,147 86,149 96,144'
     },
     {
+      letter: 'T',
       variant: 'callig_t_bow_bottom',
-      label: 'T Kaligrafi 2: Pita Double-Loop',
-      desc: 'Sketsa 1 (Bawah) • Pita simetris kiri-kanan tegas',
+      label: 'T 2: Pita Double-Loop',
+      desc: 'Sketsa T (Bawah) • Pita simetris kiri-kanan tegas',
       defaultThickness: 5.8,
       w: 118,
       h: 108,
@@ -627,9 +630,10 @@
       stemD: 'M 84,36 C 78,66 78,108 68,146'
     },
     {
+      letter: 'T',
       variant: 'callig_t_loop_base',
-      label: 'T Kaligrafi 3: Klasik Loop Bawah',
-      desc: 'Sketsa 2 (Atas) • Palang lengkung & loop tetes bawah kiri',
+      label: 'T 3: Klasik Loop Bawah',
+      desc: 'Sketsa T 2 (Atas) • Palang lengkung & loop tetes bawah kiri',
       defaultThickness: 4.8,
       w: 112,
       h: 108,
@@ -637,9 +641,10 @@
       stemD: 'M 82,28 C 66,64 56,96 42,118'
     },
     {
+      letter: 'T',
       variant: 'callig_t_double_loop',
-      label: 'T Kaligrafi 4: Double Loop',
-      desc: 'Sketsa 2 (Tengah) • Loop pita atas kanan & loop bawah kiri',
+      label: 'T 4: Double Loop',
+      desc: 'Sketsa T 2 (Tengah) • Loop pita atas kanan & loop bawah kiri',
       defaultThickness: 4.8,
       w: 112,
       h: 116,
@@ -647,16 +652,158 @@
       stemD: 'M 72,42 C 64,78 58,108 42,126'
     },
     {
+      letter: 'T',
       variant: 'callig_t_grand_ribbon',
-      label: 'T Kaligrafi 5: Pita Lebar + Ekor',
-      desc: 'Sketsa 2 (Bawah) • Loop pita atas lebar & kait bawah elegan',
+      label: 'T 5: Pita Lebar + Ekor',
+      desc: 'Sketsa T 2 (Bawah) • Loop pita atas lebar & kait bawah elegan',
       defaultThickness: 5.0,
       w: 118,
       h: 120,
       d: 'M 42,56 C 16,46 14,32 38,32 C 74,32 114,44 132,30 C 142,20 124,10 100,12 C 82,14 74,32 68,58 C 60,94 54,126 38,140 C 24,150 12,144 12,130',
       stemD: 'M 72,44 C 62,84 56,118 42,136'
+    },
+
+    // === HURUF a (3 variasi dari sketsa) ===
+    {
+      letter: 'a',
+      variant: 'callig_a_1',
+      label: 'a 1: Klasik Ekor Bawah',
+      desc: 'Huruf a bertudung lengkung dengan ekor turun melengkung',
+      defaultThickness: 5.2,
+      w: 76,
+      h: 88,
+      d: 'M 44,32 C 68,16 116,18 112,56 C 108,86 86,116 86,138 C 86,148 96,152 106,150 M 102,68 C 72,56 36,76 34,106 C 32,128 64,132 96,94',
+      stemD: 'M 110,50 C 106,82 86,114 86,136'
+    },
+    {
+      letter: 'a',
+      variant: 'callig_a_2',
+      label: 'a 2: Bulat Ekor Naik',
+      desc: 'Huruf a bulat halus dengan ujung ekor naik ke kanan',
+      defaultThickness: 5.2,
+      w: 74,
+      h: 76,
+      d: 'M 98,42 C 72,22 36,56 34,98 C 32,128 64,128 92,88 M 102,38 C 94,70 86,104 94,118 C 102,130 120,124 132,108',
+      stemD: 'M 102,38 C 94,70 86,104 94,118'
+    },
+    {
+      letter: 'a',
+      variant: 'callig_a_3',
+      label: 'a 3: Artistik Loop',
+      desc: 'Huruf A/a bergaya artistik dengan loop tengah & ekor panjang',
+      defaultThickness: 5.4,
+      w: 88,
+      h: 88,
+      d: 'M 38,34 C 60,12 88,16 98,46 C 110,84 124,122 146,132 C 154,135 160,132 162,126 M 92,26 C 78,60 58,98 44,134 M 110,82 C 90,118 46,120 40,94 C 34,68 70,52 108,74',
+      stemD: 'M 98,46 C 110,84 124,122 146,132'
+    },
+
+    // === HURUF n (3 variasi — #3 disilang dilewati, #4 tanpa titik) ===
+    {
+      letter: 'n',
+      variant: 'callig_n_1',
+      label: 'n 1: Loop Kiri Ramping',
+      desc: 'Huruf n miring dengan loop kiri ramping & lengkungan halus',
+      defaultThickness: 5.2,
+      w: 80,
+      h: 76,
+      d: 'M 54,36 C 42,76 20,124 28,134 C 38,142 54,104 62,64 C 72,34 96,34 102,68 C 108,104 114,126 130,122',
+      stemD: 'M 102,68 C 108,100 112,122 124,124'
+    },
+    {
+      letter: 'n',
+      variant: 'callig_n_2',
+      label: 'n 2: Lengkungan Lebar',
+      desc: 'Huruf n dengan loop kaki kiri memanjang & lengkungan lebar',
+      defaultThickness: 5.2,
+      w: 84,
+      h: 78,
+      d: 'M 56,30 C 42,74 20,124 30,136 C 40,144 58,100 62,56 C 68,26 112,24 118,62 C 122,96 126,126 142,136',
+      stemD: 'M 118,62 C 122,94 126,122 138,134'
+    },
+    {
+      letter: 'n',
+      variant: 'callig_n_3',
+      label: 'n 3: Kaki Bulat Melingkar',
+      desc: 'Huruf n dengan pangkal kaki kiri melingkar & ekor kanan (tanpa titik)',
+      defaultThickness: 5.4,
+      w: 86,
+      h: 78,
+      d: 'M 18,36 L 38,36 C 42,72 40,112 52,124 C 70,136 90,118 82,94 C 76,78 58,72 58,54 C 62,28 114,26 122,58 C 126,92 124,122 134,126 C 142,128 148,120 150,112',
+      stemD: 'M 122,58 C 126,90 124,118 132,124'
+    },
+
+    // === HURUF b (2 variasi — #3 & #4 disilang dilewati) ===
+    {
+      letter: 'b',
+      variant: 'callig_b_1',
+      label: 'b 1: Perut Bulat Penuh',
+      desc: 'Huruf b batang tinggi dengan perut bulat tertutup penuh',
+      defaultThickness: 5.4,
+      w: 76,
+      h: 92,
+      d: 'M 64,18 C 56,62 46,106 38,132 C 28,144 20,136 28,118 C 46,76 92,62 104,88 C 114,112 84,138 46,132',
+      stemD: 'M 64,18 C 56,62 46,106 38,132'
+    },
+    {
+      letter: 'b',
+      variant: 'callig_b_2',
+      label: 'b 2: Perut Terbuka Ringkas',
+      desc: 'Huruf b modern dengan perut melengkung terbuka di bawah',
+      defaultThickness: 5.4,
+      w: 76,
+      h: 92,
+      d: 'M 66,18 C 58,62 50,104 44,134 M 52,86 C 76,62 114,66 112,96 C 110,122 86,136 66,128',
+      stemD: 'M 66,18 C 58,62 50,104 44,134'
+    },
+
+    // === HURUF y (4 variasi dari sketsa) ===
+    {
+      letter: 'y',
+      variant: 'callig_y_1',
+      label: 'y 1: U-Cup Tegak',
+      desc: 'Huruf y klasik dengan mangkuk U tegak & kait bawah',
+      defaultThickness: 5.4,
+      w: 76,
+      h: 96,
+      d: 'M 38,34 C 36,78 52,100 76,94 C 94,88 106,66 110,34 C 104,78 100,118 84,138 C 68,154 44,150 36,134',
+      stemD: 'M 110,34 C 104,78 100,118 84,138'
+    },
+    {
+      letter: 'y',
+      variant: 'callig_y_2',
+      label: 'y 2: Miring Loop Ekor',
+      desc: 'Huruf y miring mengalir dengan loop ekor menyambung ke kanan',
+      defaultThickness: 5.4,
+      w: 82,
+      h: 96,
+      d: 'M 28,48 C 38,30 56,28 54,48 C 50,74 52,90 72,86 C 92,80 106,56 112,34 C 100,74 84,116 62,138 C 40,154 28,144 38,124 C 50,104 82,88 114,76',
+      stemD: 'M 112,34 C 100,74 84,116 62,138'
+    },
+    {
+      letter: 'y',
+      variant: 'callig_y_3',
+      label: 'y 3: Loop Bawah Besar',
+      desc: 'Huruf y tegak dengan loop bawah bulat besar yang tegas',
+      defaultThickness: 5.4,
+      w: 78,
+      h: 98,
+      d: 'M 44,34 C 42,76 54,96 76,94 C 98,92 108,68 110,34 C 102,78 96,118 76,142 C 56,158 32,148 36,130 C 40,114 68,104 96,94',
+      stemD: 'M 110,34 C 102,78 96,118 76,142'
+    },
+    {
+      letter: 'y',
+      variant: 'callig_y_4',
+      label: 'y 4: V-Style Elegan',
+      desc: 'Huruf y bergaya V miring ramping dengan ekor atas & bawah',
+      defaultThickness: 5.2,
+      w: 84,
+      h: 98,
+      d: 'M 36,42 C 52,72 68,94 84,104 M 144,34 C 128,24 114,42 104,72 C 90,108 76,136 58,148 C 40,158 26,148 24,132',
+      stemD: 'M 112,50 C 96,92 80,130 58,148'
     }
   ];
+  NS.CALLIGRAPHY_T_PRESETS = NS.CALLIGRAPHY_LETTERS;
 
   NS.renderObjectSvg = renderObjectSvg;
   NS.COMPONENT_CATALOG = COMPONENT_CATALOG;
