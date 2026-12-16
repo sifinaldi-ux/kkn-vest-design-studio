@@ -323,6 +323,9 @@
         '</div>'
       : '';
 
+    var hasClip = !!(NS.Store.getCopiedStyle && NS.Store.getCopiedStyle());
+    var clipInfo = hasClip ? NS.Store.getCopiedStyle() : null;
+
     bar.innerHTML =
       '<div class="fb-row">' +
       colorHtml +
@@ -331,6 +334,10 @@
       '<button type="button" class="fb-btn" data-fb-act="rot-r" title="Putar +15°">⟳</button>' +
       '<button type="button" class="fb-btn' + (this.curvePopoverOpen || crvVal !== 0 ? ' active' : '') + '" data-fb-act="toggle-curve" title="Lengkungkan / Curve">⌒</button>' +
       '<span class="fb-sep"></span>' +
+      '<button type="button" class="fb-btn" data-fb-act="copy-style" title="Salin Gaya Elemen (Ctrl+Alt+C)">🖌️</button>' +
+      (hasClip
+        ? '<button type="button" class="fb-btn active" data-fb-act="paste-style" title="Tempel Gaya dari: ' + String(clipInfo.sourceName || 'Elemen').replace(/"/g, '&quot;') + ' (Ctrl+Alt+V)">✨</button>'
+        : '') +
       '<button type="button" class="fb-btn" data-fb-act="dup" title="Duplikat (Ctrl+D)">⧉</button>' +
       '<button type="button" class="fb-btn' + (sel.clipToVest ? ' active' : '') + '" data-fb-act="clip" title="Potong ikut siluet vest (Clip)">✂</button>' +
       '<button type="button" class="fb-btn" data-fb-act="up" title="Majukan Layer">↑</button>' +
@@ -453,7 +460,17 @@
       if (!sel) return;
       var act = btn.getAttribute('data-fb-act');
       if (act === 'dup') NS.Store.duplicateObject(sel.id);
-      else if (act === 'clip') NS.Store.updateObject(sel.id, { clipToVest: !sel.clipToVest });
+      else if (act === 'copy-style') {
+        var copied = NS.Store.copyStyle(sel.id);
+        if (copied && typeof self.opts.onStyleAction === 'function') {
+          self.opts.onStyleAction('copy', copied);
+        }
+      } else if (act === 'paste-style') {
+        var pasted = NS.Store.pasteStyle(sel.id);
+        if (pasted && typeof self.opts.onStyleAction === 'function') {
+          self.opts.onStyleAction('paste', pasted);
+        }
+      } else if (act === 'clip') NS.Store.updateObject(sel.id, { clipToVest: !sel.clipToVest });
       else if (act === 'up') NS.Store.moveLayer(sel.id, 'up');
       else if (act === 'down') NS.Store.moveLayer(sel.id, 'down');
       else if (act === 'lock') NS.Store.updateObject(sel.id, { locked: !sel.locked });
