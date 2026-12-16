@@ -75,10 +75,18 @@
           <span class="ico">Tt</span>
           <span>Teks</span>
         </button>
+        <button type="button" class="rail-btn mobile-only-rail" id="btn-mobile-props">
+          <span class="ico">⚙️</span>
+          <span>Properti</span>
+        </button>
       </nav>
 
       <!-- LEFT CONTEXTUAL DRAWER -->
       <aside class="left-drawer" id="left-drawer">
+        <div class="mobile-sheet-head">
+          <strong id="mobile-left-sheet-title">Panel Alat</strong>
+          <button type="button" class="mini-btn" id="btn-close-left-sheet">✕ Tutup</button>
+        </div>
         <div class="drawer-scroll" id="left-drawer-content"></div>
       </aside>
 
@@ -105,10 +113,11 @@
       </main>
 
       <!-- RIGHT PROPERTIES & LAYERS INSPECTOR -->
-      <aside class="right-panel">
+      <aside class="right-panel" id="right-panel">
         <div class="right-tabs">
           <button type="button" class="right-tab-btn active" data-right-tab="props">Properti Elemen</button>
           <button type="button" class="right-tab-btn" data-right-tab="layers">Daftar Layer</button>
+          <button type="button" class="mini-btn mobile-sheet-close" id="btn-close-right-sheet" title="Tutup Panel">✕</button>
         </div>
         <div class="right-scroll" id="right-panel-body"></div>
       </aside>

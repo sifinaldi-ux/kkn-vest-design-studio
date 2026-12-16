@@ -19,6 +19,50 @@
     '#2563EB', '#52525B', '#18181B', '#FFFFFF'
   ];
 
+  var LEFT_TAB_TITLES = {
+    vest: 'Vest & Bahan',
+    palettes: 'Palet Warna',
+    shapes: 'Pola & Bentuk',
+    components: 'Komponen Vest',
+    uploads: 'Logo & Upload',
+    text: 'Teks & Tipografi'
+  };
+
+  function isMobileView() {
+    return window.innerWidth <= 768;
+  }
+
+  function closeMobileSheets() {
+    var drawer = $('#left-drawer');
+    var rightPanel = $('#right-panel');
+    if (drawer) drawer.classList.remove('mobile-open');
+    if (rightPanel) rightPanel.classList.remove('mobile-open');
+    syncMobileRailHighlight();
+  }
+
+  function syncMobileRailHighlight() {
+    var drawer = $('#left-drawer');
+    var rightPanel = $('#right-panel');
+    var mobilePropsBtn = $('#btn-mobile-props');
+    var leftOpen = drawer && drawer.classList.contains('mobile-open');
+    var rightOpen = rightPanel && rightPanel.classList.contains('mobile-open');
+    if (isMobileView()) {
+      $all('.rail-btn[data-left-tab]').forEach(function (b) {
+        b.classList.toggle('active', !!(leftOpen && b.getAttribute('data-left-tab') === activeLeftTab));
+      });
+      if (mobilePropsBtn) mobilePropsBtn.classList.toggle('active', !!rightOpen);
+    } else {
+      $all('.rail-btn[data-left-tab]').forEach(function (b) {
+        b.classList.toggle('active', b.getAttribute('data-left-tab') === activeLeftTab);
+      });
+      if (mobilePropsBtn) mobilePropsBtn.classList.remove('active');
+    }
+    var sheetTitle = $('#mobile-left-sheet-title');
+    if (sheetTitle) {
+      sheetTitle.textContent = LEFT_TAB_TITLES[activeLeftTab] || 'Panel Alat';
+    }
+  }
+
   function $(sel, root) {
     return (root || document).querySelector(sel);
   }
@@ -652,9 +696,7 @@
       b.classList.toggle('active', b.getAttribute('data-view-mode') === state.viewMode);
     });
 
-    $all('.rail-btn').forEach(function (b) {
-      b.classList.toggle('active', b.getAttribute('data-left-tab') === activeLeftTab);
-    });
+    syncMobileRailHighlight();
 
     var statusTxt = $('#status-selection');
     if (statusTxt) {
@@ -740,17 +782,70 @@
 
   // ================= EVENT DELEGATION =================
   function bindStaticControls() {
-    // Left Icon Rail
-    $all('.rail-btn').forEach(function (btn) {
+    // Left Icon Rail (Desktop sidebar + Mobile bottom bar)
+    $all('.rail-btn[data-left-tab]').forEach(function (btn) {
       btn.addEventListener('click', function () {
-        activeLeftTab = btn.getAttribute('data-left-tab');
-        // On small/tablet viewport ensure drawer opens
+        var nextTab = btn.getAttribute('data-left-tab');
         var drawer = $('#left-drawer');
-        if (drawer) drawer.classList.remove('collapsed');
+        var rightPanel = $('#right-panel');
+        if (isMobileView()) {
+          var alreadyOpen = drawer && drawer.classList.contains('mobile-open') && activeLeftTab === nextTab;
+          activeLeftTab = nextTab;
+          if (rightPanel) rightPanel.classList.remove('mobile-open');
+          if (drawer) {
+            drawer.classList.remove('collapsed');
+            drawer.classList.toggle('mobile-open', !alreadyOpen);
+          }
+        } else {
+          activeLeftTab = nextTab;
+          if (drawer) drawer.classList.remove('collapsed');
+        }
         renderLeftDrawer();
         syncStudioChrome();
       });
     });
+
+    // Mobile Bottom-Bar Properties/Layers Sheet Toggle
+    var mobilePropsBtn = $('#btn-mobile-props');
+    if (mobilePropsBtn) {
+      mobilePropsBtn.addEventListener('click', function () {
+        var drawer = $('#left-drawer');
+        var rightPanel = $('#right-panel');
+        if (drawer) drawer.classList.remove('mobile-open');
+        if (rightPanel) rightPanel.classList.toggle('mobile-open');
+        renderRightPanel();
+        syncMobileRailHighlight();
+      });
+    }
+
+    var closeLeftBtn = $('#btn-close-left-sheet');
+    if (closeLeftBtn) {
+      closeLeftBtn.addEventListener('click', function () {
+        var drawer = $('#left-drawer');
+        if (drawer) drawer.classList.remove('mobile-open');
+        syncMobileRailHighlight();
+      });
+    }
+
+    var closeRightBtn = $('#btn-close-right-sheet');
+    if (closeRightBtn) {
+      closeRightBtn.addEventListener('click', function () {
+        var rightPanel = $('#right-panel');
+        if (rightPanel) rightPanel.classList.remove('mobile-open');
+        syncMobileRailHighlight();
+      });
+    }
+
+    // Tap empty canvas background on mobile to dismiss open bottom sheet
+    var canvasStage = $('#canvas-stage');
+    if (canvasStage) {
+      canvasStage.addEventListener('pointerdown', function (e) {
+        if (!isMobileView()) return;
+        if (e.target === canvasStage || (e.target && e.target.hasAttribute && e.target.hasAttribute('data-canvas-bg'))) {
+          closeMobileSheets();
+        }
+      });
+    }
 
     // Right Panel Tabs
     $all('.right-tab-btn').forEach(function (btn) {
@@ -1678,6 +1773,13 @@
     canvasEngine = new NS.CanvasEngine($('#canvas-stage'), {
       onTextDblClick: function () {
         activeRightTab = 'props';
+        if (isMobileView()) {
+          var drawer = $('#left-drawer');
+          var rightPanel = $('#right-panel');
+          if (drawer) drawer.classList.remove('mobile-open');
+          if (rightPanel) rightPanel.classList.add('mobile-open');
+          syncMobileRailHighlight();
+        }
         renderRightPanel();
         var ta = $('#prop-text-content');
         if (ta) {

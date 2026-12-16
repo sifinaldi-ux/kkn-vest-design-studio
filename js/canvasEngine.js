@@ -55,15 +55,16 @@
     var state = NS.Store.getState();
     var baseW = state.viewMode === 'dual' ? 840 : 460;
     var baseH = Math.round((660 / (state.viewMode === 'dual' ? 1120 : 560)) * baseW);
-    var availW = Math.max(280, viewport.clientWidth - 56);
-    var availH = Math.max(260, viewport.clientHeight - 56);
+    var pad = window.innerWidth <= 768 ? 16 : 56;
+    var availW = Math.max(220, viewport.clientWidth - pad);
+    var availH = Math.max(200, viewport.clientHeight - pad);
     var fitZoom = Math.min(1.05, availW / baseW, availH / baseH);
-    this.zoom = Math.max(0.45, Math.min(2.0, Math.round(fitZoom * 100) / 100));
+    this.zoom = Math.max(0.32, Math.min(2.0, Math.round(fitZoom * 100) / 100));
     this.applyZoomStyle();
   };
 
   CanvasEngine.prototype.setZoom = function (z) {
-    this.zoom = Math.max(0.45, Math.min(2.0, Math.round(z * 100) / 100));
+    this.zoom = Math.max(0.32, Math.min(2.0, Math.round(z * 100) / 100));
     this.applyZoomStyle();
   };
 
