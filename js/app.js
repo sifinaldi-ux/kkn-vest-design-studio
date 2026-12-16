@@ -698,6 +698,17 @@
     var cardsHtml = items.map(function (item, idx) {
       var previewSvg = NS.Exporter.buildExportSvg(item.snapshot, { view: view, transparent: false })
         .replace(/^<\?xml[^>]+\?>\s*/i, '');
+      var palMeta = Store.extractDesignPaletteMeta
+        ? Store.extractDesignPaletteMeta(item.snapshot)
+        : { name: 'Warna Custom', franchise: '', colors: [] };
+      var swatchesHtml = (palMeta.colors || []).map(function (c) {
+        var up = String(c).toUpperCase();
+        return (
+          '<span class="cmp-swatch-pill" data-cmp-copy-hex="' + esc(up) + '" title="Klik untuk salin ' + esc(up) + '">' +
+          '<i style="background:' + esc(up) + ';"></i>' + esc(up) +
+          '</span>'
+        );
+      }).join('');
       return (
         '<div class="compare-card" data-cmp-id="' + esc(item.id) + '">' +
         '<div class="compare-card-head">' +
@@ -709,6 +720,10 @@
         '<button type="button" class="mini-btn" data-cmp-del="' + esc(item.id) + '" title="Hapus dari Pembanding" style="color:#dc2626;">✕</button>' +
         '</div>' +
         '<div class="compare-card-preview">' + previewSvg + '</div>' +
+        '<div class="compare-card-palette">' +
+        '<div class="cmp-pal-name">🎨 <strong>' + esc(palMeta.name) + '</strong>' + (palMeta.franchise ? ' <span class="top5-badge" style="background:#e0e7ff;color:#3730a3;">' + esc(palMeta.franchise) + '</span>' : '') + '</div>' +
+        '<div class="cmp-pal-swatches">' + swatchesHtml + '</div>' +
+        '</div>' +
         '</div>'
       );
     }).join('');
@@ -962,6 +977,15 @@
 
     var cmpStage = $('#compare-board-stage');
     cmpStage.addEventListener('click', function (e) {
+      var copyPill = e.target.closest('[data-cmp-copy-hex]');
+      if (copyPill) {
+        var hx = copyPill.getAttribute('data-cmp-copy-hex');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(hx).catch(function () {});
+        }
+        showToast('Kode HEX ' + hx + ' disalin!');
+        return;
+      }
       if (e.target.closest('[data-cmp-empty-add]')) {
         Store.addToCompare();
         renderCompareBoard();

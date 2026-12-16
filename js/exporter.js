@@ -172,8 +172,9 @@
     var innerW = view === 'dual' ? 1120 : 560;
     var cardPadX = 20;
     var cardHeadH = 62;
+    var cardFootH = 54;
     var cardW = innerW + cardPadX * 2;
-    var cardH = 660 + cardHeadH + 18;
+    var cardH = 660 + cardHeadH + cardFootH + 14;
 
     var cols = list.length;
     if (layout === 'grid2') cols = Math.min(2, list.length);
@@ -230,6 +231,29 @@
         '<text x="42" y="40" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="16" font-weight="800">' + (i + 1) + '</text>' +
         '<text x="72" y="40" fill="#18181B" font-family="Plus Jakarta Sans, sans-serif" font-size="18" font-weight="800">' + escXml(item.label || ('Opsi ' + (i + 1))) + '</text>';
 
+      var palMeta = NS.Store && NS.Store.extractDesignPaletteMeta
+        ? NS.Store.extractDesignPaletteMeta(item.snapshot)
+        : { name: 'Warna Custom', franchise: '', colors: [] };
+      var palTitle = palMeta.name + (palMeta.franchise ? ' (' + palMeta.franchise + ')' : '');
+      var footY = cardHeadH + 662;
+      var swatchXml = '';
+      var sx = cardW - 24;
+      var colsArr = (palMeta.colors || []).slice(0, 4);
+      // Draw swatches + HEX right-aligned on footer bar
+      for (var ci = colsArr.length - 1; ci >= 0; ci--) {
+        var hexC = String(colsArr[ci]).toUpperCase();
+        sx -= 86;
+        swatchXml +=
+          '<rect x="' + sx + '" y="' + (footY + 14) + '" width="18" height="18" rx="4" fill="' + escXml(hexC) + '" stroke="#94A3B8" stroke-width="1"/>' +
+          '<text x="' + (sx + 24) + '" y="' + (footY + 28) + '" fill="#334155" font-family="Consolas, monospace" font-size="13" font-weight="700">' + escXml(hexC) + '</text>';
+        sx -= 12;
+      }
+
+      var footerXml =
+        '<line x1="16" y1="' + footY + '" x2="' + (cardW - 16) + '" y2="' + footY + '" stroke="#E2E8F0" stroke-width="1.2"/>' +
+        '<text x="26" y="' + (footY + 28) + '" fill="#475569" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="800">PALETTE: ' + escXml(palTitle.toUpperCase()) + '</text>' +
+        swatchXml;
+
       cardsXml +=
         '<g id="compare-card-' + (i + 1) + '" transform="translate(' + cx + ',' + cy + ')">' +
         cardFrame +
@@ -237,6 +261,7 @@
         '<g transform="translate(' + cardPadX + ',' + cardHeadH + ')">' +
         panels +
         '</g>' +
+        footerXml +
         '</g>\n';
     }
 

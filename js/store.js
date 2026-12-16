@@ -970,6 +970,13 @@
       tx.props.color = isLightHex(bgCol) ? (palette.textOnLight || '#18181B') : (palette.textOnDark || '#FFFFFF');
     }
 
+    state.paletteInfo = {
+      id: palette.id || '',
+      name: palette.name || 'Palette',
+      franchise: palette.franchise || '',
+      colors: [baseCol, secCol, accentCol]
+    };
+
     pushHistory();
     notify();
   }
@@ -1464,6 +1471,12 @@
     }
 
     state.projectName = pal.name + ' — ' + patternId.replace('pola_', '').replace(/_/g, ' ');
+    state.paletteInfo = {
+      id: pal.id || '',
+      name: pal.name || 'Palette',
+      franchise: pal.franchise || '',
+      colors: [c60, c30, c10]
+    };
     state.vest = defaultVestConfig(vestOverrides);
     state.objects = objs;
     selectedId = null;
@@ -1531,12 +1544,56 @@
     return compareList;
   }
 
+  function extractDesignPaletteMeta(snapshot) {
+    if (!snapshot) return { name: 'Warna Custom', franchise: '', colors: ['#EFECE6'] };
+    if (snapshot.paletteInfo && snapshot.paletteInfo.name && Array.isArray(snapshot.paletteInfo.colors) && snapshot.paletteInfo.colors.length) {
+      return {
+        name: snapshot.paletteInfo.name,
+        franchise: snapshot.paletteInfo.franchise || '',
+        colors: snapshot.paletteInfo.colors.slice(0, 4)
+      };
+    }
+    var seen = {};
+    var cols = [];
+    function pushCol(c) {
+      if (!c) return;
+      var up = String(c).toUpperCase();
+      if (!seen[up]) {
+        seen[up] = true;
+        cols.push(up);
+      }
+    }
+    if (snapshot.vest) {
+      pushCol(snapshot.vest.baseColor);
+      pushCol(snapshot.vest.bindingColor);
+      pushCol(snapshot.vest.collarOuterColor);
+    }
+    var objs = snapshot.objects || [];
+    for (var i = 0; i < objs.length && cols.length < 4; i++) {
+      var o = objs[i];
+      if (!o || o.visible === false || !o.props) continue;
+      if (o.type === 'shape') pushCol(o.props.fillColor);
+      else if (o.type === 'pocket') {
+        pushCol(o.props.fillColor);
+        pushCol(o.props.flapColor);
+      } else if (o.type === 'stripe') pushCol(o.props.color);
+    }
+    return {
+      name: 'Warna Custom',
+      franchise: '',
+      colors: cols.slice(0, 3)
+    };
+  }
+
   function addToCompare(customLabel) {
     var num = compareList.length + 1;
-    var baseTitle = (state.projectName || 'Desain Vest').trim();
+    var palMeta = extractDesignPaletteMeta(state);
+    var autoTitle = palMeta && palMeta.name && palMeta.name !== 'Warna Custom'
+      ? palMeta.name
+      : (state.projectName || 'Desain Vest').trim();
     var item = {
       id: makeId('cmp'),
-      label: customLabel || ('Opsi ' + num + ' — ' + baseTitle),
+      label: customLabel || ('Opsi ' + num + ' — ' + autoTitle),
       savedAt: new Date().toISOString(),
       snapshot: deepClone(state)
     };
@@ -1639,6 +1696,7 @@
     applyPatternLayout: applyPatternLayout,
     clearAllObjects: clearAllObjects,
     getCompareList: getCompareList,
+    extractDesignPaletteMeta: extractDesignPaletteMeta,
     addToCompare: addToCompare,
     removeFromCompare: removeFromCompare,
     renameCompareItem: renameCompareItem,
