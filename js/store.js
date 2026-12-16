@@ -1664,8 +1664,152 @@
     notify();
   }
 
+  // ================= COPY / PASTE STYLE (SALIN GAYA LINTAS ELEMEN & PEMBANDING) =================
+  var STYLE_CLIP_KEY = 'kkn_vest_style_clip_v1';
+  var copiedStyle = null;
+
+  function loadStyleClipFromLocal() {
+    try {
+      var raw = localStorage.getItem(STYLE_CLIP_KEY);
+      if (!raw) return;
+      var parsed = JSON.parse(raw);
+      if (parsed && parsed.sourceType) copiedStyle = parsed;
+    } catch (e) {
+      // Ignore invalid style clip
+    }
+  }
+
+  function saveStyleClipToLocal() {
+    try {
+      if (copiedStyle) localStorage.setItem(STYLE_CLIP_KEY, JSON.stringify(copiedStyle));
+      else localStorage.removeItem(STYLE_CLIP_KEY);
+    } catch (e) {
+      // Ignore storage errors
+    }
+  }
+
+  function extractPrimaryColor(obj) {
+    var p = (obj && obj.props) || {};
+    if (obj.type === 'text' || obj.type === 'stripe') return p.color || '#18181B';
+    if (obj.type === 'shape' || obj.type === 'pocket' || obj.type === 'patch') return p.fillColor || '#EFE6D5';
+    return null;
+  }
+
+  function extractSecondaryColor(obj) {
+    var p = (obj && obj.props) || {};
+    if (obj.type === 'pocket') return p.flapColor || p.accentColor || null;
+    if (obj.type === 'stripe') return p.secondaryColor || null;
+    if (obj.type === 'patch') return p.textColor || null;
+    if (obj.type === 'shape') return p.patternColor || p.strokeColor || null;
+    return null;
+  }
+
+  function copyStyle(id) {
+    var obj = id ? null : getSelectedObject();
+    if (id) {
+      for (var i = 0; i < state.objects.length; i++) {
+        if (state.objects[i].id === id) {
+          obj = state.objects[i];
+          break;
+        }
+      }
+    }
+    if (!obj) return null;
+    var p = deepClone(obj.props || {});
+    // Strip content/identity keys so pasting style never overwrites text content, image src, or shape variant
+    delete p.text;
+    delete p.label;
+    delete p.src;
+    delete p.category;
+    var keptVariant = (obj.type === 'pocket' || obj.type === 'patch' || obj.type === 'stripe') ? p.variant : undefined;
+    delete p.variant;
+
+    copiedStyle = {
+      sourceType: obj.type,
+      sourceName: obj.name || obj.type,
+      sourceVariant: keptVariant,
+      primaryColor: extractPrimaryColor(obj),
+      secondaryColor: extractSecondaryColor(obj),
+      strokeColor: p.strokeColor || null,
+      opacity: obj.opacity == null ? 1 : Number(obj.opacity),
+      clipToVest: !!obj.clipToVest,
+      props: p
+    };
+    saveStyleClipToLocal();
+    notify();
+    return deepClone(copiedStyle);
+  }
+
+  function pasteStyle(id) {
+    if (!copiedStyle) return null;
+    var target = id ? null : getSelectedObject();
+    if (id) {
+      for (var i = 0; i < state.objects.length; i++) {
+        if (state.objects[i].id === id) {
+          target = state.objects[i];
+          break;
+        }
+      }
+    }
+    if (!target) return null;
+
+    var patch = {
+      opacity: copiedStyle.opacity == null ? 1 : Number(copiedStyle.opacity),
+      props: {}
+    };
+    var sp = copiedStyle.props || {};
+
+    if (target.type === copiedStyle.sourceType) {
+      // Exact same element type: copy all visual style props cleanly
+      var keys = Object.keys(sp);
+      for (var k = 0; k < keys.length; k++) {
+        patch.props[keys[k]] = deepClone(sp[keys[k]]);
+      }
+    } else {
+      // Smart cross-type style transfer (works across ALL elements: text <-> shape/huruf <-> pocket <-> patch <-> stripe <-> image)
+      if (copiedStyle.primaryColor) {
+        if (target.type === 'text' || target.type === 'stripe') {
+          patch.props.color = copiedStyle.primaryColor;
+        } else if (target.type === 'shape' || target.type === 'pocket' || target.type === 'patch') {
+          patch.props.fillColor = copiedStyle.primaryColor;
+        }
+      }
+      if (copiedStyle.secondaryColor) {
+        if (target.type === 'pocket') patch.props.flapColor = copiedStyle.secondaryColor;
+        else if (target.type === 'stripe') patch.props.secondaryColor = copiedStyle.secondaryColor;
+        else if (target.type === 'patch') patch.props.textColor = copiedStyle.secondaryColor;
+        else if (target.type === 'shape') patch.props.patternColor = copiedStyle.secondaryColor;
+      }
+      if (copiedStyle.strokeColor) {
+        if (target.type === 'shape' || target.type === 'pocket' || target.type === 'patch' || target.type === 'stripe') {
+          patch.props.strokeColor = copiedStyle.strokeColor;
+        }
+      }
+      if (sp.curve != null) {
+        var cVal = Number(sp.curve) || 0;
+        if (target.type === 'image') cVal = Math.max(0, Math.min(50, Math.abs(cVal)));
+        else if (target.type === 'pocket' || target.type === 'patch') cVal = Math.max(0, Math.min(60, Math.abs(cVal)));
+        patch.props.curve = cVal;
+      }
+    }
+
+    updateObject(target.id, patch, true);
+    return { targetName: target.name || target.type, sourceName: copiedStyle.sourceName };
+  }
+
+  function getCopiedStyle() {
+    return copiedStyle ? deepClone(copiedStyle) : null;
+  }
+
+  function clearCopiedStyle() {
+    copiedStyle = null;
+    saveStyleClipToLocal();
+    notify();
+  }
+
   init();
   loadCompareFromLocal();
+  loadStyleClipFromLocal();
 
   NS.FONT_OPTIONS = FONT_OPTIONS;
   NS.FABRIC_OPTIONS = FABRIC_OPTIONS;
@@ -1703,6 +1847,10 @@
     moveCompareItem: moveCompareItem,
     loadFromCompare: loadFromCompare,
     clearCompareList: clearCompareList,
+    copyStyle: copyStyle,
+    pasteStyle: pasteStyle,
+    getCopiedStyle: getCopiedStyle,
+    clearCopiedStyle: clearCopiedStyle,
     exportProjectJson: exportProjectJson,
     importProjectJson: importProjectJson,
     subscribe: subscribe,
