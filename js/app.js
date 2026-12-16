@@ -409,7 +409,7 @@
         ? allCallig
         : allCallig.filter(function (c) { return c.letter === activeCalligFilter; });
 
-      var calligFilterBtns = ['all', 'T', 'a', 'n', 'b', 'y'].map(function (ch) {
+      var calligFilterBtns = ['all', 'T', 'a', 'n', 'h', 'b', 'y'].map(function (ch) {
         var lbl = ch === 'all' ? 'Semua (' + allCallig.length + ')' : ch;
         return '<button type="button" class="cat-pill' + (activeCalligFilter === ch ? ' active' : '') + '" data-callig-filter="' + ch + '">' + lbl + '</button>';
       }).join('');
@@ -430,7 +430,7 @@
 
       drawer.innerHTML =
         '<div class="panel-section">' +
-        '<h3 class="panel-title">Huruf Kaligrafi Sketsa (T, a, n, b, y)</h3>' +
+        '<h3 class="panel-title">Huruf Kaligrafi Sketsa (T, a, n, h, b, y)</h3>' +
         '<div class="info-banner" style="margin-bottom:8px;">Klik huruf di bawah untuk ditempel ke vest — bebas disusun jadi <strong>Tanahbaya</strong>, digeser, diubah ukuran, putar, warna, & ketebalan garis.</div>' +
         '<div class="cat-filter-row" style="margin-bottom:8px;">' + calligFilterBtns + '</div>' +
         '<div class="preset-logo-grid">' + calligTCards + '</div>' +

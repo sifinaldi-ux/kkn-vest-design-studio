@@ -663,74 +663,87 @@
       stemD: 'M 72,44 C 62,84 56,118 42,136'
     },
 
-    // === HURUF a (3 variasi dari sketsa) ===
+    // === HURUF a (3 variasi menyilang sesuai sketsa) ===
     {
       letter: 'a',
       variant: 'callig_a_1',
-      label: 'a 1: Klasik Ekor Bawah',
-      desc: 'Huruf a bertudung lengkung dengan ekor turun melengkung',
-      defaultThickness: 5.2,
-      w: 76,
-      h: 88,
-      d: 'M 44,32 C 68,16 116,18 112,56 C 108,86 86,116 86,138 C 86,148 96,152 106,150 M 102,68 C 72,56 36,76 34,106 C 32,128 64,132 96,94',
-      stemD: 'M 110,50 C 106,82 86,114 86,136'
+      label: 'a 1: Tudung & Ekor Menyilang',
+      desc: 'Huruf a bertudung lengkung dengan perut menyilang batang & ekor bawah',
+      defaultThickness: 4.8,
+      w: 78,
+      h: 92,
+      d: 'M 38,34 C 66,14 114,18 108,56 C 102,90 80,124 82,142 C 84,152 94,154 102,148 M 106,68 C 74,52 34,74 30,106 C 28,132 62,134 98,92',
+      stemD: 'M 108,52 C 102,86 82,120 82,140'
     },
     {
       letter: 'a',
       variant: 'callig_a_2',
-      label: 'a 2: Bulat Ekor Naik',
-      desc: 'Huruf a bulat halus dengan ujung ekor naik ke kanan',
-      defaultThickness: 5.2,
-      w: 74,
-      h: 76,
-      d: 'M 98,42 C 72,22 36,56 34,98 C 32,128 64,128 92,88 M 102,38 C 94,70 86,104 94,118 C 102,130 120,124 132,108',
-      stemD: 'M 102,38 C 94,70 86,104 94,118'
+      label: 'a 2: Loop Menyilang & Ekor Naik',
+      desc: 'Huruf a dengan loop atas menyilang batang kanan & ekor naik halus',
+      defaultThickness: 4.8,
+      w: 76,
+      h: 78,
+      d: 'M 106,48 C 88,18 42,32 34,86 C 28,126 62,132 96,86 M 92,34 C 86,68 82,102 90,118 C 98,132 118,126 130,106',
+      stemD: 'M 92,34 C 86,68 82,102 90,118'
     },
     {
       letter: 'a',
       variant: 'callig_a_3',
-      label: 'a 3: Artistik Loop',
-      desc: 'Huruf A/a bergaya artistik dengan loop tengah & ekor panjang',
-      defaultThickness: 5.4,
-      w: 88,
-      h: 88,
-      d: 'M 38,34 C 60,12 88,16 98,46 C 110,84 124,122 146,132 C 154,135 160,132 162,126 M 92,26 C 78,60 58,98 44,134 M 110,82 C 90,118 46,120 40,94 C 34,68 70,52 108,74',
-      stemD: 'M 98,46 C 110,84 124,122 146,132'
+      label: 'a 3: Artistik Menyilang (A)',
+      desc: 'Huruf A/a artistik menyilang kuat dengan loop tengah & ekor panjang',
+      defaultThickness: 5.0,
+      w: 90,
+      h: 90,
+      d: 'M 36,34 C 58,10 86,14 98,46 C 112,86 126,124 148,136 C 154,138 158,134 160,128 M 96,24 C 78,62 56,102 40,142 M 114,84 C 94,122 46,124 38,96 C 30,66 68,48 112,74',
+      stemD: 'M 98,46 C 112,86 126,124 148,136'
     },
 
-    // === HURUF n (3 variasi — #3 disilang dilewati, #4 tanpa titik) ===
+    // === HURUF n (3 variasi menyilang sesuai sketsa — tanpa titik) ===
     {
       letter: 'n',
       variant: 'callig_n_1',
-      label: 'n 1: Loop Kiri Ramping',
-      desc: 'Huruf n miring dengan loop kiri ramping & lengkungan halus',
-      defaultThickness: 5.2,
-      w: 80,
-      h: 76,
-      d: 'M 54,36 C 42,76 20,124 28,134 C 38,142 54,104 62,64 C 72,34 96,34 102,68 C 108,104 114,126 130,122',
-      stemD: 'M 102,68 C 108,100 112,122 124,124'
+      label: 'n 1: Loop Kiri Menyilang Ramping',
+      desc: 'Huruf n miring dengan loop kiri menyilang tegas & lengkungan halus',
+      defaultThickness: 4.8,
+      w: 82,
+      h: 78,
+      d: 'M 62,32 C 44,72 16,124 24,136 C 34,146 58,96 64,54 C 72,28 96,28 102,64 C 108,102 114,126 130,122',
+      stemD: 'M 102,64 C 108,98 114,120 124,122'
     },
     {
       letter: 'n',
       variant: 'callig_n_2',
-      label: 'n 2: Lengkungan Lebar',
-      desc: 'Huruf n dengan loop kaki kiri memanjang & lengkungan lebar',
-      defaultThickness: 5.2,
-      w: 84,
-      h: 78,
-      d: 'M 56,30 C 42,74 20,124 30,136 C 40,144 58,100 62,56 C 68,26 112,24 118,62 C 122,96 126,126 142,136',
-      stemD: 'M 118,62 C 122,94 126,122 138,134'
+      label: 'n 2: Loop Menyilang & Lengkungan Lebar',
+      desc: 'Huruf n dengan loop kaki kiri menyilang tinggi & lengkungan lebar',
+      defaultThickness: 4.8,
+      w: 86,
+      h: 80,
+      d: 'M 64,28 C 44,72 16,126 26,138 C 38,148 60,96 66,52 C 74,24 114,24 120,62 C 124,96 128,128 144,136',
+      stemD: 'M 120,62 C 124,94 128,122 138,134'
     },
     {
       letter: 'n',
       variant: 'callig_n_3',
-      label: 'n 3: Kaki Bulat Melingkar',
-      desc: 'Huruf n dengan pangkal kaki kiri melingkar & ekor kanan (tanpa titik)',
-      defaultThickness: 5.4,
-      w: 86,
-      h: 78,
-      d: 'M 18,36 L 38,36 C 42,72 40,112 52,124 C 70,136 90,118 82,94 C 76,78 58,72 58,54 C 62,28 114,26 122,58 C 126,92 124,122 134,126 C 142,128 148,120 150,112',
-      stemD: 'M 122,58 C 126,90 124,118 132,124'
+      label: 'n 3: Kaki Melingkar Menyilang',
+      desc: 'Huruf n dengan pangkal kaki kiri melingkar menyilang & ekor kanan (tanpa titik)',
+      defaultThickness: 5.0,
+      w: 88,
+      h: 80,
+      d: 'M 16,36 L 38,36 C 42,74 38,116 52,128 C 72,138 92,118 82,92 C 74,72 50,70 54,48 C 60,24 114,24 122,58 C 126,92 124,122 136,128 C 144,130 150,120 152,110',
+      stemD: 'M 122,58 C 126,90 124,118 134,126'
+    },
+
+    // === HURUF h (1 variasi menyilang sesuai sketsa terbaru) ===
+    {
+      letter: 'h',
+      variant: 'callig_h_1',
+      label: 'h 1: Loop Atas Menyilang',
+      desc: 'Huruf h estetik dengan loop atas ramping menyilang & kaki kanan melengkung',
+      defaultThickness: 4.8,
+      w: 84,
+      h: 102,
+      d: 'M 54,146 C 56,112 60,72 78,34 C 86,16 66,10 54,24 C 42,40 46,72 64,88 C 86,74 112,78 114,106 C 116,128 122,142 134,142 C 142,142 146,134 146,128',
+      stemD: 'M 54,24 C 48,58 52,102 54,146'
     },
 
     // === HURUF b (2 variasi — #3 & #4 disilang dilewati) ===
