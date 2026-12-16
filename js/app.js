@@ -627,6 +627,14 @@
         '</div>';
     }
 
+    var styleClip = Store.getCopiedStyle ? Store.getCopiedStyle() : null;
+    var styleBannerHtml = styleClip
+      ? '<div class="info-banner" style="margin-top:8px;display:flex;align-items:center;justify-content:space-between;gap:6px;">' +
+        '<span>🖌️ Gaya tersalin: <strong>' + esc(styleClip.sourceName) + '</strong></span>' +
+        '<button type="button" class="mini-btn" id="btn-clear-style-clip" title="Hapus gaya tersalin">✕</button>' +
+        '</div>'
+      : '';
+
     body.innerHTML =
       '<div class="panel-section">' +
       '<div class="obj-header-row">' +
@@ -634,6 +642,8 @@
       '<span class="type-chip">' + esc(sel.type.toUpperCase()) + '</span>' +
       '</div>' +
       '<div class="action-icon-row">' +
+      '<button type="button" class="act-btn" id="btn-copy-style" title="Salin Gaya Elemen (Ctrl+Alt+C)">🖌️ Salin Gaya</button>' +
+      '<button type="button" class="act-btn' + (styleClip ? ' active' : '') + '" id="btn-paste-style"' + (styleClip ? '' : ' disabled') + ' title="Tempel Gaya ke Elemen Ini (Ctrl+Alt+V)">✨ Tempel Gaya</button>' +
       '<button type="button" class="act-btn" data-layer-act="up" title="Majukan 1 Layer">↑ Maju</button>' +
       '<button type="button" class="act-btn" data-layer-act="down" title="Mundurkan 1 Layer">↓ Mundur</button>' +
       '<button type="button" class="act-btn" id="btn-center-x" title="Ratakan Tengah Horizontal">⇔ Tengah</button>' +
@@ -641,6 +651,7 @@
       '<button type="button" class="act-btn' + (sel.locked ? ' danger-active' : '') + '" id="btn-lock-obj" title="Kunci / Buka">' + (sel.locked ? '🔒 Terkunci' : '🔓 Kunci') + '</button>' +
       '<button type="button" class="act-btn danger" id="btn-del-obj" title="Hapus (Delete)">🗑 Hapus</button>' +
       '</div>' +
+      styleBannerHtml +
       '<div class="ctrl-row" style="margin-top:8px;"><label class="ctrl-label">Sisi Penempatan</label>' +
       '<div class="seg-row">' +
       '<button type="button" class="seg-btn' + (sel.side === 'front' ? ' active' : '') + '" data-obj-side="front">Depan</button>' +
@@ -1122,7 +1133,10 @@
       if (loadBtn) {
         Store.loadFromCompare(loadBtn.getAttribute('data-cmp-load'));
         cmpModal.classList.remove('open');
-        showToast('Desain dimuat ke kanvas utama untuk diedit.');
+        var activeClip = Store.getCopiedStyle ? Store.getCopiedStyle() : null;
+        showToast(activeClip
+          ? 'Desain dimuat! Gaya "' + activeClip.sourceName + '" siap ditempel (✨ Tempel Gaya).'
+          : 'Desain dimuat ke kanvas utama untuk diedit.');
         return;
       }
       var delBtn = e.target.closest('[data-cmp-del]');
@@ -1727,6 +1741,21 @@
         Store.updateObject(sel.id, { x: Math.round(280 - sel.w / 2) });
         return;
       }
+      if (e.target.closest('#btn-copy-style')) {
+        var cp = Store.copyStyle(sel.id);
+        if (cp) showToast('Gaya "' + cp.sourceName + '" disalin! Klik elemen lain (termasuk di desain Pembanding) lalu klik ✨ Tempel Gaya.');
+        return;
+      }
+      if (e.target.closest('#btn-paste-style')) {
+        var ps = Store.pasteStyle(sel.id);
+        if (ps) showToast('Gaya "' + ps.sourceName + '" diterapkan ke "' + ps.targetName + '"!');
+        return;
+      }
+      if (e.target.closest('#btn-clear-style-clip')) {
+        Store.clearCopiedStyle();
+        showToast('Salinan gaya dibersihkan.');
+        return;
+      }
       if (e.target.closest('#btn-dup-obj')) {
         Store.duplicateObject(sel.id);
         return;
@@ -1807,6 +1836,24 @@
           Store.redo();
           return;
         }
+        if (e.altKey && e.key.toLowerCase() === 'c') {
+          e.preventDefault();
+          var selCp = Store.getSelectedObject();
+          if (selCp) {
+            var cpK = Store.copyStyle(selCp.id);
+            if (cpK) showToast('Gaya "' + cpK.sourceName + '" disalin (Ctrl+Alt+C)!');
+          }
+          return;
+        }
+        if (e.altKey && e.key.toLowerCase() === 'v') {
+          e.preventDefault();
+          var selPs = Store.getSelectedObject();
+          if (selPs) {
+            var psK = Store.pasteStyle(selPs.id);
+            if (psK) showToast('Gaya "' + psK.sourceName + '" ditempel ke "' + psK.targetName + '"!');
+          }
+          return;
+        }
         if (e.key.toLowerCase() === 'd') {
           e.preventDefault();
           var sel = Store.getSelectedObject();
@@ -1862,6 +1909,13 @@
         if (ta) {
           ta.focus();
           ta.select();
+        }
+      },
+      onStyleAction: function (kind, info) {
+        if (kind === 'copy') {
+          showToast('Gaya "' + info.sourceName + '" disalin! Klik elemen lain (bisa beda desain di Pembanding) lalu tekan ✨.');
+        } else if (kind === 'paste') {
+          showToast('Gaya "' + info.sourceName + '" diterapkan ke "' + info.targetName + '"!');
         }
       },
       onInteractionEnd: function () {
