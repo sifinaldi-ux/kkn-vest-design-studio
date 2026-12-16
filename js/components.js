@@ -442,6 +442,35 @@
     } else if (v === 'shoulder_cap') {
       var dCap = 'M0,0 L' + w + ',0 L' + w + ',' + (h * 0.45) + ' Q' + (w * 0.55) + ',' + (h * 0.72) + ' 0,' + h + ' Z';
       body = '<path d="' + dCap + '" fill="' + fill + '"' + stAttr + '/>';
+    } else if (v.indexOf('callig_t_') === 0) {
+      var ctSpec = null;
+      var ctList = NS.CALLIGRAPHY_T_PRESETS || [];
+      for (var ci = 0; ci < ctList.length; ci++) {
+        if (ctList[ci].variant === v) {
+          ctSpec = ctList[ci];
+          break;
+        }
+      }
+      if (ctSpec) {
+        var ctScaleX = (w / 160).toFixed(4);
+        var ctScaleY = (h / 160).toFixed(4);
+        var baseW = sw > 0 ? Math.max(2.2, sw * 1.9) : (ctSpec.defaultThickness || 5.2);
+        var accentW = (baseW * 1.38).toFixed(2);
+        var mainPath =
+          '<path d="' + ctSpec.d + '" fill="none" stroke="' + fill + '" stroke-width="' + baseW.toFixed(2) +
+          '" stroke-linecap="round" stroke-linejoin="round"/>';
+        var stemPath = ctSpec.stemD
+          ? '<path d="' + ctSpec.stemD + '" fill="none" stroke="' + fill + '" stroke-width="' + accentW +
+            '" stroke-linecap="round" stroke-linejoin="round"/>'
+          : '';
+        body =
+          '<rect x="0" y="0" width="' + w + '" height="' + h + '" fill="transparent"/>' +
+          '<g transform="scale(' + ctScaleX + ',' + ctScaleY + ')">' +
+          mainPath + stemPath +
+          '</g>';
+      } else {
+        body = '<rect x="0" y="0" width="' + w + '" height="' + h + '" fill="transparent"/>';
+      }
     } else if (v.indexOf('motif_') === 0) {
       var patId = 'pat_' + String(obj.id || 'm').replace(/[^a-zA-Z0-9_-]/g, '') + (forExport ? '_ex' : '_cv');
       var patCol = p.patternColor || (sw > 0 ? stroke : shade(fill, -26));
@@ -575,6 +604,59 @@
       { label: 'Ornamen Chevron V', variant: 'chevron', w: 300, h: 56 }
     ]
   };
+
+  NS.CALLIGRAPHY_T_PRESETS = [
+    {
+      variant: 'callig_t_swash_top',
+      label: 'T Kaligrafi 1: Swash Gelombang',
+      desc: 'Sketsa 1 (Atas) • Garis atas bergelombang panjang & ekor bawah',
+      defaultThickness: 4.8,
+      w: 112,
+      h: 112,
+      d: 'M 56,56 C 42,60 22,64 14,56 C 6,46 16,26 42,24 C 72,22 104,44 128,38 C 142,34 148,24 152,14',
+      stemD: 'M 58,54 C 50,86 50,122 64,138 C 72,147 86,149 96,144'
+    },
+    {
+      variant: 'callig_t_bow_bottom',
+      label: 'T Kaligrafi 2: Pita Double-Loop',
+      desc: 'Sketsa 1 (Bawah) • Pita simetris kiri-kanan tegas',
+      defaultThickness: 5.8,
+      w: 118,
+      h: 108,
+      d: 'M 66,52 C 42,52 14,50 14,38 C 14,24 48,20 84,36 C 110,26 144,28 146,42 C 148,54 114,50 84,36',
+      stemD: 'M 84,36 C 78,66 78,108 68,146'
+    },
+    {
+      variant: 'callig_t_loop_base',
+      label: 'T Kaligrafi 3: Klasik Loop Bawah',
+      desc: 'Sketsa 2 (Atas) • Palang lengkung & loop tetes bawah kiri',
+      defaultThickness: 4.8,
+      w: 112,
+      h: 108,
+      d: 'M 22,38 C 56,22 96,24 138,30 M 82,28 C 66,64 56,96 42,118 C 28,138 10,126 14,106 C 18,88 38,94 60,114 C 78,128 102,124 120,114',
+      stemD: 'M 82,28 C 66,64 56,96 42,118'
+    },
+    {
+      variant: 'callig_t_double_loop',
+      label: 'T Kaligrafi 4: Double Loop',
+      desc: 'Sketsa 2 (Tengah) • Loop pita atas kanan & loop bawah kiri',
+      defaultThickness: 4.8,
+      w: 112,
+      h: 116,
+      d: 'M 22,42 C 44,24 72,44 102,42 C 122,40 124,18 102,16 C 84,14 74,30 70,50 C 62,84 56,112 40,128 C 22,146 8,132 16,116 C 24,102 58,104 106,104',
+      stemD: 'M 72,42 C 64,78 58,108 42,126'
+    },
+    {
+      variant: 'callig_t_grand_ribbon',
+      label: 'T Kaligrafi 5: Pita Lebar + Ekor',
+      desc: 'Sketsa 2 (Bawah) • Loop pita atas lebar & kait bawah elegan',
+      defaultThickness: 5.0,
+      w: 118,
+      h: 120,
+      d: 'M 42,56 C 16,46 14,32 38,32 C 74,32 114,44 132,30 C 142,20 124,10 100,12 C 82,14 74,32 68,58 C 60,94 54,126 38,140 C 24,150 12,144 12,130',
+      stemD: 'M 72,44 C 62,84 56,118 42,136'
+    }
+  ];
 
   NS.renderObjectSvg = renderObjectSvg;
   NS.COMPONENT_CATALOG = COMPONENT_CATALOG;
