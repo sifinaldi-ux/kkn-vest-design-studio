@@ -402,7 +402,26 @@
         );
       }).join('');
 
+      var calligTCards = (NS.CALLIGRAPHY_T_PRESETS || []).map(function (ct) {
+        var previewSvg =
+          '<svg viewBox="0 0 160 160" style="width:100%;height:58px;display:block;">' +
+          '<path d="' + ct.d + '" fill="none" stroke="#18181B" stroke-width="' + (ct.defaultThickness || 5) + '" stroke-linecap="round" stroke-linejoin="round"/>' +
+          (ct.stemD ? '<path d="' + ct.stemD + '" fill="none" stroke="#18181B" stroke-width="' + ((ct.defaultThickness || 5) * 1.38).toFixed(1) + '" stroke-linecap="round" stroke-linejoin="round"/>' : '') +
+          '</svg>';
+        return (
+          '<button type="button" class="preset-logo-card" data-add-callig-t="' + esc(ct.variant) + '" title="' + esc(ct.desc) + '">' +
+          previewSvg +
+          '<span>' + esc(ct.label) + '</span>' +
+          '</button>'
+        );
+      }).join('');
+
       drawer.innerHTML =
+        '<div class="panel-section">' +
+        '<h3 class="panel-title">Huruf Inisial "T" Kaligrafi (Dari Sketsa)</h3>' +
+        '<div class="info-banner" style="margin-bottom:8px;">Klik huruf <strong>T</strong> di bawah untuk dipasang di vest (bebas geser, perbesar, putar, ganti warna & ketebalan garis).</div>' +
+        '<div class="preset-logo-grid">' + calligTCards + '</div>' +
+        '</div>' +
         '<div class="panel-section">' +
         '<h3 class="panel-title">Layout Tipografi Kosongan (Custom Bebas!)</h3>' +
         '<div class="info-banner" style="margin-bottom:8px;">Klik salah satu layout di bawah untuk menempelkan susunan teks terpisah yang <strong>bebas kamu ganti kata, font, warna, ukuran, & curve-nya</strong>.</div>' +
@@ -1424,6 +1443,43 @@
             clipToVest: false,
             props: { category: item.category, src: item.src, fit: 'contain' }
           });
+        }
+        return;
+      }
+
+      // Calligraphic "T" Initials from User Sketches
+      var ctBtn = e.target.closest('[data-add-callig-t]');
+      if (ctBtn) {
+        var ctVar = ctBtn.getAttribute('data-add-callig-t');
+        var ctFound = (NS.CALLIGRAPHY_T_PRESETS || []).filter(function (x) { return x.variant === ctVar; })[0];
+        if (ctFound) {
+          var stVest = Store.getState().vest || {};
+          var bodyHex = (stVest.bodyColor || '#5C1622').replace('#', '');
+          var isLightBody = false;
+          if (bodyHex.length === 6) {
+            var rC = parseInt(bodyHex.slice(0, 2), 16);
+            var gC = parseInt(bodyHex.slice(2, 4), 16);
+            var bC = parseInt(bodyHex.slice(4, 6), 16);
+            isLightBody = (rC * 299 + gC * 587 + bC * 114) / 1000 > 155;
+          }
+          Store.addObject({
+            name: ctFound.label,
+            type: 'shape',
+            side: activeSideForInsert(),
+            x: Math.round(280 - ctFound.w / 2),
+            y: 215,
+            w: ctFound.w,
+            h: ctFound.h,
+            clipToVest: false,
+            props: {
+              variant: ctFound.variant,
+              fillColor: isLightBody ? '#18181B' : '#FFFFFF',
+              strokeColor: isLightBody ? '#18181B' : '#FFFFFF',
+              strokeWidth: 0,
+              borderRadius: 0
+            }
+          });
+          showToast(ctFound.label + ' ditambahkan! Klik untuk ganti warna/ukuran.');
         }
         return;
       }
