@@ -2,6 +2,155 @@
 (function () {
   var NS = (window.VestDesignStudio = window.VestDesignStudio || {});
 
+  // Exact Google Fonts CSS2 specs matching index.html
+  var GOOGLE_FONT_SPECS = {
+    'Berkshire Swash': 'Berkshire+Swash',
+    'Bricolage Grotesque': 'Bricolage+Grotesque:wght@600;700;800',
+    'Cinzel Decorative': 'Cinzel+Decorative:wght@700;900',
+    'Cinzel': 'Cinzel:wght@600;700',
+    'Cookie': 'Cookie',
+    'Cormorant Garamond': 'Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700',
+    'Courgette': 'Courgette',
+    'Lobster': 'Lobster',
+    'Merienda': 'Merienda:wght@600;700',
+    'Oleo Script': 'Oleo+Script:wght@400;700',
+    'Oswald': 'Oswald:wght@500;600;700',
+    'Pacifico': 'Pacifico',
+    'Playfair Display': 'Playfair+Display:wght@600;700',
+    'Plus Jakarta Sans': 'Plus+Jakarta+Sans:wght@400;500;600;700;800',
+    'Shrikhand': 'Shrikhand',
+    'Space Grotesk': 'Space+Grotesk:wght@500;700'
+  };
+
+  var embeddedFontCache = {};
+
+  function collectUsedFonts(states) {
+    var set = { 'Plus Jakarta Sans': true };
+    var arr = Array.isArray(states) ? states : [states];
+    for (var i = 0; i < arr.length; i++) {
+      var st = arr[i];
+      if (!st || !Array.isArray(st.objects)) continue;
+      for (var j = 0; j < st.objects.length; j++) {
+        var o = st.objects[j];
+        if (o && o.type === 'text' && o.visible !== false && o.props && o.props.fontFamily) {
+          var fam = String(o.props.fontFamily).replace(/['"]/g, '').trim();
+          if (GOOGLE_FONT_SPECS[fam]) set[fam] = true;
+        }
+      }
+    }
+    return Object.keys(set);
+  }
+
+  function blobToDataUrl(blob) {
+    return new Promise(function (resolve, reject) {
+      var reader = new FileReader();
+      reader.onloadend = function () { resolve(reader.result); };
+      reader.onerror = reject;
+      reader.readAsDataURL(blob);
+    });
+  }
+
+  function fetchEmbeddedFontFamily(family) {
+    if (embeddedFontCache[family]) return Promise.resolve(embeddedFontCache[family]);
+    var spec = GOOGLE_FONT_SPECS[family];
+    if (!spec || typeof fetch !== 'function') return Promise.resolve('');
+    var url = 'https://fonts.googleapis.com/css2?family=' + spec + '&display=swap';
+    return fetch(url, { mode: 'cors' })
+      .then(function (res) {
+        if (!res.ok) return '';
+        return res.text();
+      })
+      .then(function (cssText) {
+        if (!cssText) return '';
+        // Extract @font-face blocks, preferring /* latin */ subsets to keep export fast & compact
+        var blockRegex = /(?:\/\*\s*([a-z0-9-]+)\s*\*\/\s*)?(@font-face\s*\{[^}]+\})/gi;
+        var latinBlocks = [];
+        var allBlocks = [];
+        var m;
+        while ((m = blockRegex.exec(cssText)) !== null) {
+          var subset = (m[1] || '').toLowerCase();
+          var block = m[2];
+          allBlocks.push(block);
+          if (!subset || subset === 'latin') latinBlocks.push(block);
+        }
+        var chosen = latinBlocks.length ? latinBlocks : allBlocks;
+        if (!chosen.length) return '';
+
+        var tasks = chosen.map(function (block) {
+          var urlMatch = block.match(/url\((['"]?)(https:\/\/[^)'"]+)\1\)/i);
+          if (!urlMatch) return Promise.resolve(block);
+          var fontUrl = urlMatch[2];
+          return fetch(fontUrl, { mode: 'cors' })
+            .then(function (r) { return r.ok ? r.blob() : null; })
+            .then(function (b) { return b ? blobToDataUrl(b) : null; })
+            .then(function (dataUri) {
+              if (!dataUri) return block;
+              return block.replace(urlMatch[0], 'url("' + dataUri + '")');
+            })
+            .catch(function () { return block; });
+        });
+
+        return Promise.all(tasks).then(function (resolvedBlocks) {
+          var joined = resolvedBlocks.join('\n');
+          embeddedFontCache[family] = joined;
+          return joined;
+        });
+      })
+      .catch(function () {
+        return '';
+      });
+  }
+
+  function buildEmbeddedFontStyleAsync(states) {
+    var fams = collectUsedFonts(states);
+    if (!fams.length) return Promise.resolve('');
+    return Promise.all(fams.map(fetchEmbeddedFontFamily))
+      .then(function (parts) {
+        var css = parts.filter(Boolean).join('\n');
+        if (!css) return '';
+        return '<defs><style type="text/css"><![CDATA[\n' + css + '\n]]></style></defs>\n';
+      })
+      .catch(function () {
+        return '';
+      });
+  }
+
+  function injectStyleIntoSvg(svgStr, styleDefs) {
+    if (!styleDefs) return svgStr;
+    return svgStr.replace(/(<svg[^>]*>\s*)/i, '$1' + styleDefs);
+  }
+
+  function rasterizeSvgToPng(svgStr, targetW, targetH, bgFill, callback) {
+    var svgBody = svgStr.replace(/^<\?xml[^>]+\?>\s*/i, '');
+    var blob = new Blob([svgBody], { type: 'image/svg+xml;charset=utf-8' });
+    var blobUrl = URL.createObjectURL(blob);
+    var img = new Image();
+    img.onload = function () {
+      try {
+        var canvas = document.createElement('canvas');
+        canvas.width = targetW;
+        canvas.height = targetH;
+        var ctx = canvas.getContext('2d');
+        if (bgFill) {
+          ctx.fillStyle = bgFill;
+          ctx.fillRect(0, 0, targetW, targetH);
+        }
+        ctx.drawImage(img, 0, 0, targetW, targetH);
+        URL.revokeObjectURL(blobUrl);
+        var pngUrl = canvas.toDataURL('image/png');
+        callback(null, pngUrl);
+      } catch (err) {
+        URL.revokeObjectURL(blobUrl);
+        callback(err);
+      }
+    };
+    img.onerror = function (err) {
+      URL.revokeObjectURL(blobUrl);
+      callback(err || new Error('Gagal merender SVG ke PNG.'));
+    };
+    img.src = blobUrl;
+  }
+
   function renderCleanSideSvg(state, side, panelX, uid) {
     var vestInfo = NS.renderBaseVest(state.vest, side, uid + '_' + side);
     var objects = state.objects || [];
@@ -89,15 +238,18 @@
 
   function exportSvg(state, opts) {
     var view = (opts && opts.view) || state.viewMode || 'dual';
-    var svgStr = buildExportSvg(state, opts);
-    var blob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
-    var url = URL.createObjectURL(blob);
+    var baseSvg = buildExportSvg(state, opts);
     var fname = sanitizeFilename(state.projectName) + '-' + view + '.svg';
-    triggerDownload(url, fname);
-    setTimeout(function () {
-      URL.revokeObjectURL(url);
-    }, 1500);
-    return svgStr;
+    buildEmbeddedFontStyleAsync([state]).then(function (styleDefs) {
+      var finalSvg = injectStyleIntoSvg(baseSvg, styleDefs);
+      var blob = new Blob([finalSvg], { type: 'image/svg+xml;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      triggerDownload(url, fname);
+      setTimeout(function () {
+        URL.revokeObjectURL(url);
+      }, 1500);
+    });
+    return baseSvg;
   }
 
   function exportPng(state, opts, callback) {
@@ -109,35 +261,20 @@
     var vbH = 660;
     var targetW = Math.round(vbW * scale);
     var targetH = Math.round(vbH * scale);
+    var baseSvg = buildExportSvg(state, o);
 
-    // Strip XML declaration for data URI Image loading
-    var svgBody = buildExportSvg(state, o).replace(/^<\?xml[^>]+\?>\s*/i, '');
-    var dataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgBody);
-
-    var img = new Image();
-    img.onload = function () {
-      try {
-        var canvas = document.createElement('canvas');
-        canvas.width = targetW;
-        canvas.height = targetH;
-        var ctx = canvas.getContext('2d');
-        if (!transparent) {
-          ctx.fillStyle = '#FFFFFF';
-          ctx.fillRect(0, 0, targetW, targetH);
+    buildEmbeddedFontStyleAsync([state]).then(function (styleDefs) {
+      var finalSvg = injectStyleIntoSvg(baseSvg, styleDefs);
+      rasterizeSvgToPng(finalSvg, targetW, targetH, transparent ? null : '#FFFFFF', function (err, pngUrl) {
+        if (err) {
+          if (callback) callback(err);
+          return;
         }
-        ctx.drawImage(img, 0, 0, targetW, targetH);
-        var pngUrl = canvas.toDataURL('image/png');
         var fname = sanitizeFilename(state.projectName) + '-' + view + (transparent ? '-transparan' : '') + '.png';
         triggerDownload(pngUrl, fname);
         if (callback) callback(null, { width: targetW, height: targetH, filename: fname });
-      } catch (err) {
-        if (callback) callback(err);
-      }
-    };
-    img.onerror = function (err) {
-      if (callback) callback(err || new Error('Gagal merender SVG ke PNG.'));
-    };
-    img.src = dataUrl;
+      });
+    });
   }
 
   function exportProjectFile(state) {
@@ -281,13 +418,17 @@
   function exportCompareSvg(items, opts) {
     var built = buildCompareBoardSvg(items, opts);
     if (!built || !built.svg) return null;
-    var blob = new Blob([built.svg], { type: 'image/svg+xml;charset=utf-8' });
-    var url = URL.createObjectURL(blob);
     var fname = sanitizeFilename((opts && opts.title) || 'perbandingan-vest-kkn') + '-' + items.length + '-desain.svg';
-    triggerDownload(url, fname);
-    setTimeout(function () {
-      URL.revokeObjectURL(url);
-    }, 1500);
+    var states = (items || []).map(function (it) { return it && it.snapshot; }).filter(Boolean);
+    buildEmbeddedFontStyleAsync(states).then(function (styleDefs) {
+      var finalSvg = injectStyleIntoSvg(built.svg, styleDefs);
+      var blob = new Blob([finalSvg], { type: 'image/svg+xml;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      triggerDownload(url, fname);
+      setTimeout(function () {
+        URL.revokeObjectURL(url);
+      }, 1500);
+    });
     return built;
   }
 
@@ -304,34 +445,20 @@
     var safeScale = Math.min(desiredScale, maxDim / Math.max(built.width, built.height));
     var targetW = Math.max(400, Math.round(built.width * safeScale));
     var targetH = Math.max(300, Math.round(built.height * safeScale));
+    var states = (items || []).map(function (it) { return it && it.snapshot; }).filter(Boolean);
 
-    var svgBody = built.svg.replace(/^<\?xml[^>]+\?>\s*/i, '');
-    var dataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgBody);
-
-    var img = new Image();
-    img.onload = function () {
-      try {
-        var canvas = document.createElement('canvas');
-        canvas.width = targetW;
-        canvas.height = targetH;
-        var ctx = canvas.getContext('2d');
-        if (!transparent) {
-          ctx.fillStyle = '#F8FAFC';
-          ctx.fillRect(0, 0, targetW, targetH);
+    buildEmbeddedFontStyleAsync(states).then(function (styleDefs) {
+      var finalSvg = injectStyleIntoSvg(built.svg, styleDefs);
+      rasterizeSvgToPng(finalSvg, targetW, targetH, transparent ? null : '#F8FAFC', function (err, pngUrl) {
+        if (err) {
+          if (callback) callback(err);
+          return;
         }
-        ctx.drawImage(img, 0, 0, targetW, targetH);
-        var pngUrl = canvas.toDataURL('image/png');
         var fname = sanitizeFilename(o.title || 'perbandingan-vest-kkn') + '-' + items.length + '-desain' + (transparent ? '-transparan' : '') + '.png';
         triggerDownload(pngUrl, fname);
         if (callback) callback(null, { width: targetW, height: targetH, filename: fname });
-      } catch (err) {
-        if (callback) callback(err);
-      }
-    };
-    img.onerror = function (err) {
-      if (callback) callback(err || new Error('Gagal merender papan pembanding ke PNG.'));
-    };
-    img.src = dataUrl;
+      });
+    });
   }
 
   NS.Exporter = {
